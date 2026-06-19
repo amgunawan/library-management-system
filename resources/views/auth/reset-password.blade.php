@@ -1,0 +1,33 @@
+@extends('base.auth-base')
+
+@section('content')
+    <h4 class="fw-bold text-center">Reset Password</h4>
+    <p class="text-center">
+        Create a new password to continue.
+    </p>
+
+    <form action="{{ route('reset-password.update') }}" method="POST">
+        @csrf
+
+        <div class="mb-3">
+            <label class="mb-2">Password</label>
+            <input type="password" name="password" class="form-control @error('password') is-invalid @enderror" required>
+
+            @error('password')
+                <div class="text-danger small mt-1">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div>
+            <label class="mb-2">Confirm Password</label>
+            <input type="password" name="confirm-password"
+                class="form-control @error('confirm-password') is-invalid @enderror" required>
+
+            @error('confirm-password')
+                <div class="text-danger small mt-1">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <button type="submit" class="mt-4 btn button-primary w-100">Save</button>
+    </form>
+@endsection
