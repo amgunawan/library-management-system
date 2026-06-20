@@ -35,7 +35,7 @@ class ForgotPasswordController extends Controller
 
         Mail::to($request->input('email'))->send(new OtpMail($otp));
 
-        return redirect()->route('verify-email');
+        return redirect()->route('verify-email', ['mode' => 'reset']);
     }
 
     public function verifyOtp(Request $request)

@@ -56,13 +56,17 @@
     <title>Library Management System</title>
 </head>
 
-<body>
+<body style="min-height: 100vh; display: flex; flex-direction: column;">
     @include('include.header')
-    <div style="min-width:100%; margin:0 auto;">
-        <div class="fade-in">
-            @yield('content')
+
+    <main style="flex: 1;">
+        <div style="min-width:100%; margin:0 auto;">
+            <div class="fade-in">
+                @yield('content')
+            </div>
         </div>
-    </div>
+    </main>
+
     @include('include.footer')
 </body>
 

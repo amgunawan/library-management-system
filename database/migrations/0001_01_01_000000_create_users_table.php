@@ -13,7 +13,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('email')->unique();
             $table->string('password');
-            $table->string('phone');
+            $table->enum('role', ['admin', 'user'])->default('user');
             $table->timestamps();
         });
     }

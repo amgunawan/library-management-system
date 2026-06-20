@@ -18,13 +18,17 @@
 
     <h4 class="fw-bold text-center">Email Verification</h4>
     <p class="text-center">
-        Please enter the 6-digit verification code sent to your email.
+        @if ($mode === 'register')
+            Please enter the 6-digit code to activate your account.
+        @else
+            Please enter the 6-digit code to reset your password.
+        @endif
     </p>
 
-    <form action="{{ route('verify-otp') }}" method="POST">
+    <form action="{{ $mode === 'register' ? route('verify-register-otp') : route('verify-otp') }}" method="POST">
         @csrf
 
-        <div class="d-flex justify-content-between mb-4 py-2 gap-3">
+        <div class="d-flex justify-content-between py-2 gap-3">
             <input type="text" maxlength="1" name="otp[]" class="form-control text-center otp-input" autofocus />
             <input type="text" maxlength="1" name="otp[]" class="form-control text-center otp-input" />
             <input type="text" maxlength="1" name="otp[]" class="form-control text-center otp-input" />
@@ -33,7 +37,11 @@
             <input type="text" maxlength="1" name="otp[]" class="form-control text-center otp-input" />
         </div>
 
-        <button type="submit" class="btn button-primary w-100 mb-4">Verify Account</button>
+        @error('otp')
+            <div class="text-danger small mt-1">{{ $message }}</div>
+        @enderror
+
+        <button type="submit" class="mt-4 btn button-primary w-100 mb-4">Verify Account</button>
     </form>
 
     <p class="text-center m-0">
@@ -112,7 +120,7 @@
         resendOtp.addEventListener('click', function() {
             if (resendOtp.classList.contains('disabled')) return;
 
-            fetch("{{ route('resend-otp') }}", {
+            fetch("{{ $mode === 'register' ? route('resend-register-otp') : route('resend-otp') }}", {
                     method: "POST",
                     headers: {
                         "X-CSRF-TOKEN": "{{ csrf_token() }}",

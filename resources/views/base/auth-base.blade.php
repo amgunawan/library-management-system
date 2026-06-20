@@ -19,6 +19,9 @@
         integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 
+    {{-- Sweet Alert --}}
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <style>
         .title {
             color: #03346E;
@@ -91,6 +94,7 @@
     <title>Library Management System</title>
 </head>
 
+
 <body>
     <div class="auth-modal">
         <div class="title d-flex align-items-center justify-content-center gap-2 mb-4">
@@ -100,6 +104,8 @@
 
         @yield('content')
     </div>
+
+    @stack('scripts')
 </body>
 
 </html>
