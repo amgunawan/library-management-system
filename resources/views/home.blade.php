@@ -67,7 +67,7 @@
                         <h3 class="book-title">{{ $book->title }}</h3>
                         <p class="book-author">{{ $book->author }}</p>
 
-                        <p class="book-meta">Category:<span>{{ $book->category->name }}</span></p>
+                        <p class="book-meta">Category: <span>{{ $book->category->name }}</span></p>
 
                         <hr>
 

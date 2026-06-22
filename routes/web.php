@@ -43,7 +43,8 @@ Route::post('/logout', function () {
     request()->session()->invalidate();
     request()->session()->regenerateToken();
 
-    return redirect('/');
+    return redirect('/')
+        ->with('success', 'You have been logged out successfully.');
 })->name('logout');
 
 // Forgot password

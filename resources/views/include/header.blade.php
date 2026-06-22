@@ -15,6 +15,10 @@
             outline: none !important;
             box-shadow: none !important;
         }
+
+        .swal-cancel-btn {
+            color: #03346E;
+        }
     </style>
 </head>
 
@@ -48,10 +52,11 @@
                                     </span>
                                 </div>
 
-                                <form method="POST" action="{{ route('logout') }}" class="d-inline">
+                                <form id="logoutForm" method="POST" action="{{ route('logout') }}" class="d-inline">
                                     @csrf
 
-                                    <button type="submit" class="btn p-0 border-0 bg-transparent text-white">
+                                    <button type="button" id="logoutBtn"
+                                        class="btn p-0 border-0 bg-transparent text-white">
                                         <i class="fas fa-right-from-bracket fs-5"></i>
                                     </button>
                                 </form>
@@ -67,5 +72,32 @@
         </div>
     </header>
 </body>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const logoutBtn = document.getElementById('logoutBtn');
+        const logoutForm = document.getElementById('logoutForm');
+
+        logoutBtn.addEventListener('click', function() {
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "You will be logged out from this account.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#03346E',
+                cancelButtonColor: '#03336e14',
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'Cancel',
+                customClass: {
+                    cancelButton: 'swal-cancel-btn'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    logoutForm.submit();
+                }
+            });
+        });
+    });
+</script>
 
 </html>

@@ -14,7 +14,7 @@
     <footer>
         <div class="footer-bg text-center text-secondary py-4">
             <p class="m-0">© 2026 LibraryHub. All rights reserved.</p>
-            <small>Responsively designed for an easy book reading & borrowing experience.</small>
+            <small>Responsively designed for an easy book borrowing experience.</small>
         </div>
     </footer>
 </body>
