@@ -13,7 +13,9 @@ class HomeController extends Controller
         $user = Auth::user();
 
         $categories = Category::orderBy('name', 'asc')->get();
-        $books = Book::with('category')->latest()->get();
+        $books = Book::with('category')
+            ->orderBy('title', 'asc')
+            ->get();
 
         $favoriteBookIds = [];
 

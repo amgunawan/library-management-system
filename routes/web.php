@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BookController;
 use App\Http\Controllers\ForgotPasswordController;
+use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\WishlistController;
@@ -16,6 +18,8 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::middleware(['auth'])->group(function () {
     Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist');
     Route::post('/wishlist/toggle', [WishlistController::class, 'toggle'])->name('wishlist.toggle');
+    Route::get('/loan-history', [HistoryController::class, 'index'])->name('loan-history');
+    Route::get('/books/{book}', [BookController::class, 'index'])->name('book.details');
 });
 
 // Admin & user role
@@ -24,11 +28,6 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         return view('admin.dashboard');
     })->name('admin.dashboard');
 });
-
-// Wishlist
-Route::get('/wishlist', [WishlistController::class, 'index'])
-    ->middleware('auth')
-    ->name('wishlist');
 
 // Login
 Route::get('/login', function () {

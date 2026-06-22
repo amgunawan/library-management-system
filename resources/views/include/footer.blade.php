@@ -4,7 +4,7 @@
 <head>
     <style>
         .footer-bg {
-            background-color: #03346E;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
             opacity: 75%;
         }
     </style>
@@ -12,8 +12,9 @@
 
 <body>
     <footer>
-        <div class="footer-bg text-center text-white py-2">
+        <div class="footer-bg text-center text-secondary py-4">
             <p class="m-0">© 2026 LibraryHub. All rights reserved.</p>
+            <small>Responsively designed for an easy book reading & borrowing experience.</small>
         </div>
     </footer>
 </body>

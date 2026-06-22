@@ -18,6 +18,20 @@
         integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 
+    {{-- Google Fonts (Inter) --}}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+
+    {{-- Google Fonts (Inconsolata) --}}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -35,7 +49,41 @@
             box-shadow: none !important;
             transform: none !important;
             text-decoration: none !important;
-            border-color: #02244d !important;
+        }
+
+        .button-light {
+            background-color: #03336e14;
+            color: #03346E;
+        }
+
+        .button-light:hover,
+        .button-light:active {
+            background-color: #03336e1c !important;
+            color: #03346E !important;
+            box-shadow: none !important;
+            transform: none !important;
+            text-decoration: none !important;
+            border-color: none !important;
+        }
+
+        .catalog-tabs {
+            border-bottom: 1px solid #e5e7eb;
+            gap: 28px;
+        }
+
+        .catalog-tabs .nav-link {
+            color: #6b7280;
+            font-weight: 600;
+            font-size: 1.05rem;
+            padding: 0 0 14px 0;
+            border: none;
+            border-bottom: 3px solid transparent;
+            border-radius: 0;
+        }
+
+        .catalog-tabs .nav-link.active {
+            color: #03346E;
+            border-bottom-color: #03346E;
         }
 
         .fade-in {
@@ -59,10 +107,12 @@
 <body style="min-height: 100vh; display: flex; flex-direction: column;">
     @include('include.header')
 
-    <main style="flex: 1;">
+    <main class="bg-light" style="flex: 1;">
         <div style="min-width:100%; margin:0 auto;">
             <div class="fade-in">
-                @yield('content')
+                <div class="container-fluid px-4 px-md-5 py-4 mb-4">
+                    @yield('content')
+                </div>
             </div>
         </div>
     </main>

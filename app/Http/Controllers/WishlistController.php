@@ -2,13 +2,39 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\Wishlist;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class WishlistController extends Controller
 {
-    //
+    public function index()
+    {
+        $user = Auth::user();
+
+        $categories = Category::orderBy('name', 'asc')->get();
+        $books = $user->favoriteBooks()
+            ->with('category')
+            ->orderBy('title', 'asc')
+            ->get();
+
+        $favoriteBookIds = [];
+
+        if ($user) {
+            $favoriteBookIds = $user->favoriteBooks()
+                ->pluck('books.id')
+                ->toArray();
+        }
+
+        return view('user.wishlist', [
+            'user' => $user,
+            'categories' => $categories,
+            'books' => $books,
+            'favoriteBookIds' => $favoriteBookIds,
+        ]);
+    }
+
     public function toggle(Request $request)
     {
         $user = Auth::user();

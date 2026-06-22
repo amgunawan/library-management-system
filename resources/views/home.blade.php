@@ -1,58 +1,56 @@
 @extends('base.base')
 
 @section('content')
-    <div class="container-fluid px-4 px-md-5 py-4 catalog-page">
-
-        {{-- Tabs --}}
-        <ul class="nav catalog-tabs mb-4">
+    {{-- Tabs --}}
+    <ul class="nav catalog-tabs mb-4">
+        <li class="nav-item">
+            <a class="nav-link active" href="{{ route('home') }}">Collection Catalog</a>
+        </li>
+        @auth
             <li class="nav-item">
-                <a class="nav-link active" href="">Collection Catalog</a>
+                <a class="nav-link" href="{{ route('loan-history') }}">Loan History</a>
             </li>
-            @auth
-                <li class="nav-item">
-                    <a class="nav-link" href="">Loan History</a>
-                </li>
-            @endauth
-        </ul>
+        @endauth
+    </ul>
 
-        {{-- Search --}}
-        <div class="search-box mb-4">
-            <i class="fa-solid fa-magnifying-glass search-icon"></i>
-            <input type="text" id="bookSearch" class="form-control search-input"
-                placeholder="Search books by title or author…" autocomplete="off">
-        </div>
+    {{-- Search --}}
+    <div class="search-box mb-4">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="bookSearch" class="form-control search-input"
+            placeholder="Search books by title or author…" autocomplete="off">
+    </div>
 
-        {{-- Category filter pills --}}
-        <div class="category-pills mb-4" id="categoryPills">
-            <button type="button" class="pill-btn active" data-category="all">All</button>
-            @foreach ($categories as $category)
-                <button type="button" class="pill-btn" data-category="{{ $category->slug }}">
-                    {{ $category->name }}
-                </button>
-            @endforeach
-        </div>
+    {{-- Category filter pills --}}
+    <div class="category-pills mb-4" id="categoryPills">
+        <button type="button" class="pill-btn active" data-category="all">All</button>
+        @foreach ($categories as $category)
+            <button type="button" class="pill-btn" data-category="{{ $category->slug }}">
+                {{ $category->name }}
+            </button>
+        @endforeach
+    </div>
 
-        {{-- Book grid --}}
-        <div class="row g-4" id="bookGrid">
-            @forelse($books as $book)
-                <div class="col-12 col-sm-6 col-lg-4 book-item" data-category="{{ $book->category->slug }}"
-                    data-title="{{ strtolower($book->title) }}" data-author="{{ strtolower($book->author) }}">
-                    <div class="book-card">
-                        <div class="book-cover"
-                            style="background: linear-gradient(135deg, {{ $book->cover_color_start }} 0%, {{ $book->cover_color_end }} 100%);">
-                            <i class="fa-solid fa-book-open"></i>
-                            {{-- <button type="button" class="favorite-btn" aria-label="Add to favorite">
-                                <i class="fa-regular fa-heart"></i>
-                            </button> --}}
-                            {{-- <button type="button" class="favorite-btn"
-                                data-login="{{ auth()->check() ? 'true' : 'false' }}" data-url="{{ route('wishlist') }}"
-                                aria-label="Add to favorite">
-                                <i class="fa-regular fa-heart"></i>
-                            </button> --}}
-                            @php
-                                $isFavorited = in_array($book->id, $favoriteBookIds ?? []);
-                            @endphp
+    {{-- Book grid --}}
+    <div class="row g-4" id="bookGrid">
+        @forelse($books as $book)
+            <div class="col-12 col-sm-6 col-lg-3 book-item" data-category="{{ $book->category->slug }}"
+                data-title="{{ strtolower($book->title) }}" data-author="{{ strtolower($book->author) }}">
+                <div class="book-card" onclick="window.location='{{ route('book.details', $book->id) }}'">
+                    <div class="book-cover">
+                        @if ($book->cover_url)
+                            <img src="{{ $book->cover_url }}" alt="Book cover {{ $book->title }}" class="cover-image"
+                                loading="lazy">
+                        @else
+                            <div class="cover-placeholder">
+                                <i class="fa-solid fa-book-open"></i>
+                            </div>
+                        @endif
 
+                        @php
+                            $isFavorited = in_array($book->id, $favoriteBookIds ?? []);
+                        @endphp
+
+                        @auth
                             <form action="{{ route('wishlist.toggle') }}" method="POST" class="favorite-form">
                                 @csrf
 
@@ -62,47 +60,44 @@
                                     <i class="{{ $isFavorited ? 'fa-solid' : 'fa-regular' }} fa-heart"></i>
                                 </button>
                             </form>
-                        </div>
-                        <div class="book-info">
-                            <h3 class="book-title">{{ $book->title }}</h3>
-                            <p class="book-author">{{ $book->author }}</p>
-                            <p class="book-category">Category: <span>{{ $book->category->name }}</span></p>
-                        </div>
+                        @endauth
+                    </div>
+
+                    <div class="book-info">
+                        <h3 class="book-title">{{ $book->title }}</h3>
+                        <p class="book-author">{{ $book->author }}</p>
+
+                        <p class="book-meta">Category:<span>{{ $book->category->name }}</span></p>
+
+                        <hr>
+
+                        <p class="book-meta">Availability</p>
+                        @php
+                            $stock = $book->available_stock;
+                        @endphp
+
+                        @if ($stock == 0)
+                            <p class="stock text-danger">Out of Stock</p>
+                        @elseif ($stock == 1)
+                            <p class="stock text-warning">Limited ({{ $stock }})</p>
+                        @else
+                            <p class="stock text-success">Available ({{ $stock }})</p>
+                        @endif
                     </div>
                 </div>
-            @empty
-                <div class="col-12 text-center text-muted py-5">
-                    No books in the collection yet.
-                </div>
-            @endforelse
-        </div>
+            </div>
+        @empty
+            <div class="col-12 text-center text-muted py-5">
+                No books in the collection yet.
+            </div>
+        @endforelse
+    </div>
 
-        <div id="emptyState" class="text-center text-muted py-5 d-none">
-            No results found.
-        </div>
+    <div id="emptyState" class="text-center text-muted py-5 d-none">
+        No results found.
     </div>
 
     <style>
-        .catalog-tabs {
-            border-bottom: 1px solid #e5e7eb;
-            gap: 28px;
-        }
-
-        .catalog-tabs .nav-link {
-            color: #6b7280;
-            font-weight: 600;
-            font-size: 1.05rem;
-            padding: 0 0 14px 0;
-            border: none;
-            border-bottom: 3px solid transparent;
-            border-radius: 0;
-        }
-
-        .catalog-tabs .nav-link.active {
-            color: #03346E;
-            border-bottom-color: #03346E;
-        }
-
         .search-box {
             position: relative;
         }
@@ -119,14 +114,12 @@
             padding: 14px 14px 14px 48px;
             border-radius: 12px;
             border: 1px solid #e5e7eb;
-            background: #fafafa;
             font-size: 1rem;
         }
 
         .search-input:focus {
             box-shadow: none;
             border-color: #03346E;
-            background: #fff;
         }
 
         .category-pills {
@@ -158,6 +151,7 @@
         .book-card {
             background: #fff;
             border-radius: 16px;
+            cursor: pointer;
             overflow: hidden;
             border: 1px solid #eef0f2;
             box-shadow: 0 1px 3px rgba(0, 0, 0, .04);
@@ -170,15 +164,42 @@
             box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
         }
 
+        .book-card:hover .book-title {
+            color: rgb(9, 103, 217);
+
+        }
+
         .book-cover {
             position: relative;
-            height: 220px;
+            height: 300px;
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 15px;
+            background: #fbfbfb;
         }
 
-        .book-cover i.fa-book-open {
+        .cover-image {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            border-radius: 8px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, .15);
+        }
+
+        .cover-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #03346E 0%, #0f9b8e 100%);
+        }
+
+        .cover-placeholder i {
             font-size: 4rem;
             color: rgba(255, 255, 255, .35);
         }
@@ -215,8 +236,8 @@
         .book-title {
             font-size: 1.15rem;
             font-weight: 700;
-            color: #111827;
             margin-bottom: 4px;
+            transition: color 0.2s ease;
         }
 
         .book-author {
@@ -225,15 +246,48 @@
             margin-bottom: 10px;
         }
 
-        .book-category {
+        .book-meta {
             font-size: .92rem;
             color: #9ca3af;
             margin-bottom: 0;
         }
 
-        .book-category span {
-            color: #111827;
+        .book-meta span {
+            color: black;
             font-weight: 600;
+        }
+
+        .stock {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0;
+        }
+
+        .stock-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .btn-borrow {
+            background: #03346E;
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        .btn-borrow:hover {
+            background: #02244d;
+        }
+
+        .btn-borrow:disabled {
+            background: #cbd5e1;
         }
     </style>
 

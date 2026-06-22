@@ -21,7 +21,7 @@
 <body>
     <header class="sticky-top shadow-sm">
         <div class="header-bg">
-            <div class="container">
+            <div class="container-fluid px-4 px-md-5">
                 <div class="justify-content-between d-flex align-items-center py-3">
                     <span>
                         <a href="{{ route('home') }}" class="text-white d-flex align-items-center gap-3"
@@ -41,21 +41,20 @@
                             </a>
 
                             @auth
-                                <div class="dropdown">
-                                    <a class="text-white dropdown-toggle" href="#" data-bs-toggle="dropdown"
-                                        style="text-decoration: none;">
-                                        <i class="fas fa-user fs-5"></i>
-                                    </a>
-
-                                    <ul class="dropdown-menu dropdown-menu-end">
-                                        <li>
-                                            <form method="POST" action="{{ route('logout') }}">
-                                                @csrf
-                                                <button class="dropdown-item">Logout</button>
-                                            </form>
-                                        </li>
-                                    </ul>
+                                <div class="d-flex align-items-center text-white">
+                                    <i class="fas fa-user fs-5 me-2"></i>
+                                    <span>
+                                        Welcome, <span class="fw-bold">{{ explode(' ', Auth::user()->name)[0] }}</span>!
+                                    </span>
                                 </div>
+
+                                <form method="POST" action="{{ route('logout') }}" class="d-inline">
+                                    @csrf
+
+                                    <button type="submit" class="btn p-0 border-0 bg-transparent text-white">
+                                        <i class="fas fa-right-from-bracket fs-5"></i>
+                                    </button>
+                                </form>
                             @else
                                 <a href="{{ route('login') }}" class="text-white">
                                     <i class="fas fa-user fs-5"></i>

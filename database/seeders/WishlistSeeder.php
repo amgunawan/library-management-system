@@ -14,7 +14,7 @@ class WishlistSeeder extends Seeder
      */
     public function run(): void
     {
-        $users = User::all();
+        $users = User::whereKeyNot(1)->get();
         $books = Book::all();
 
         if ($users->isEmpty() || $books->isEmpty()) {
@@ -22,7 +22,6 @@ class WishlistSeeder extends Seeder
         }
 
         foreach ($users as $user) {
-            // ambil 2–3 buku random sebagai favorite
             $randomBooks = $books->random(min(3, $books->count()));
 
             foreach ($randomBooks as $book) {
