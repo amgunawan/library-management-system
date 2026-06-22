@@ -72,7 +72,8 @@
             <hr>
 
             <p class="text-uppercase text-secondary fw-semibold mb-2">Book Summary</p>
-            <p class="mb-4">{{ $book->description }}</p>
+            <div class="mb-4">
+                {{ !empty($book->description) ? $book->description : 'No Summary.' }}</div>
 
             <p class="text-uppercase text-secondary fw-semibold mb-2">Detailed Specifications</p>
 
@@ -80,21 +81,28 @@
                 <div class="col-md-6">
                     <div class="bg-light rounded-4 p-3">
                         <div class="text-secondary">ISBN</div>
-                        <div class="fw-bold fs-5" style="font-family: 'Inconsolata', monospace;">{{ $book->isbn }}</div>
+                        <div class="fw-bold fs-5">
+                            @if (!empty($book->isbn))
+                                <div style="font-family: 'Inconsolata', monospace;">{{ $book->isbn }}</div>
+                            @else
+                                N/A
+                            @endif
+                        </div>
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="bg-light rounded-4 p-3">
                         <div class="text-secondary">Publisher</div>
-                        <div class="fw-bold fs-5">{{ $book->publisher }}</div>
+                        <div class="fw-bold fs-5">{{ !empty($book->publisher) ? $book->publisher : 'N/A' }}</div>
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="bg-light rounded-4 p-3">
                         <div class="text-secondary">Publication Year</div>
-                        <div class="fw-bold fs-5">{{ $book->published_year }}</div>
+                        <div class="fw-bold fs-5">
+                            {{ !empty($book->published_year) ? $book->published_year : 'N/A' }}</div>
                     </div>
                 </div>
 
@@ -117,17 +125,16 @@
                 </h4>
 
                 <hr>
-
-                <form action="" method="POST">
+                <form action="{{ route('loan-book', $book->id) }}" method="POST">
                     @csrf
-
-                    <input type="hidden" name="book_id" value="{{ $book->id }}">
-
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label class="form-label fw-bold">Borrowing Start Date</label>
                             <input type="date" class="form-control" id="borrow_date" name="borrow_date"
                                 min="{{ now()->format('Y-m-d') }}" value="{{ now()->format('Y-m-d') }}">
+                            <small id="borrow_date_error" class="text-danger d-none">
+                                Borrow date cannot be earlier than today.
+                            </small>
                         </div>
 
                         <div class="col-md-6">
@@ -149,13 +156,15 @@
                     </div>
 
                     <div class="d-flex gap-3 mt-4">
+
+
                         <button type="submit" class="btn button-primary px-4">
                             <i class="fa-solid fa-check me-2"></i>
-                            Confirm & Create Loan</button>
+                            Confirm & Create Loan
+                        </button>
 
                         <a href="{{ route('home') }}" class="btn button-light px-5">Cancel</a>
                     </div>
-
                 </form>
             </div>
         </div>
@@ -233,27 +242,40 @@
 
             const borrowDateInput = document.getElementById('borrow_date');
             const returnDeadline = document.getElementById('return_deadline');
+            const errorText = document.getElementById('borrow_date_error');
+            const today = new Date().toISOString().split('T')[0];
 
             function updateDeadline() {
-                if (!borrowDateInput.value) return;
-
                 const date = new Date(borrowDateInput.value);
+
+                if (isNaN(date.getTime())) return;
+
                 date.setDate(date.getDate() + 7);
 
-                const options = {
+                returnDeadline.textContent = date.toLocaleDateString('en-US', {
                     weekday: 'long',
                     day: '2-digit',
                     month: 'long',
                     year: 'numeric'
-                };
-
-                returnDeadline.textContent =
-                    date.toLocaleDateString('en-US', options);
+                });
             }
 
             updateDeadline();
 
-            borrowDateInput.addEventListener('change', updateDeadline);
+            borrowDateInput.addEventListener('change', function() {
+
+                if (this.value < today) {
+                    this.value = today;
+
+                    errorText.classList.remove('d-none');
+
+                    updateDeadline();
+                    return;
+                }
+
+                errorText.classList.add('d-none');
+                updateDeadline();
+            });
         });
     </script>
 @endsection

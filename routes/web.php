@@ -20,6 +20,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/wishlist/toggle', [WishlistController::class, 'toggle'])->name('wishlist.toggle');
     Route::get('/loan-history', [HistoryController::class, 'index'])->name('loan-history');
     Route::get('/books/{book}', [BookController::class, 'index'])->name('book.details');
+    Route::post('/loans/{book}', [BookController::class, 'loan'])->name('loan-book');
 });
 
 // Admin & user role
