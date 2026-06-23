@@ -4,11 +4,11 @@
     {{-- Tabs --}}
     <ul class="nav catalog-tabs mb-4">
         <li class="nav-item">
-            <a class="nav-link" href="{{ route('home') }}">Collection Catalog</a>
+            <a class="nav-link" href="{{ route('home') }}"><i class="fa-regular fa-bookmark me-2"></i>Collection Catalog</a>
         </li>
         @auth
             <li class="nav-item">
-                <a class="nav-link active" href="{{ route('loan-history') }}">Loan History</a>
+                <a class="nav-link active" href="{{ route('loan-history') }}"><i class="fas fa-history me-2"></i>Loan History</a>
             </li>
         @endauth
     </ul>
@@ -80,7 +80,8 @@
             <table class="table loan-table mb-0">
                 <thead>
                     <tr>
-                        <th class="text-secondary fw-semibold">Book Information</th>
+                        <th class="text-secondary fw-semibold">Book Details</th>
+                        <th class="text-secondary fw-semibold">Category</th>
                         <th class="text-secondary fw-semibold">Loan Date</th>
                         <th class="text-secondary fw-semibold">Due Date</th>
                         <th class="text-secondary fw-semibold">Status</th>
@@ -99,11 +100,25 @@
 
                         <tr>
                             <td>
-                                <div class="book-info">
-                                    <h5 class="fw-bold m-0">{{ $loan->book->title }}</h5>
-                                    <p class="text-secondary m-0">{{ $loan->book->author }}</p>
+                                <div class="d-flex align-items-center gap-3">
+                                    @if ($loan->book->cover_url)
+                                        <img src="{{ $loan->book->cover_url }}" alt="{{ $loan->book->title }}"
+                                            class="book-cover">
+                                    @else
+                                        <div class="cover-placeholder">
+                                            <i class="fa-solid fa-book-open"></i>
+                                        </div>
+                                    @endif
+
+
+                                    <div>
+                                        <h5 class="fw-bold m-0">{{ $loan->book->title }}</h5>
+                                        <p class="text-secondary m-0">{{ $loan->book->author }}</p>
+                                    </div>
                                 </div>
                             </td>
+
+                            <td>{{ $loan->book->category->name }}</td>
 
                             <td>
                                 {{ \Carbon\Carbon::parse($loan->loan_date)->translatedFormat('l, j F Y') }}
@@ -128,15 +143,15 @@
 
                             <td>
                                 @if ($loan->status == 'borrowed')
-                                    <span class="badge rounded-pill text-bg-warning px-3 py-2 text-uppercase">
+                                    <span class="badge rounded-pill text-bg-warning px-3 py-2">
                                         Borrowed
                                     </span>
                                 @elseif($loan->status == 'returned')
-                                    <span class="badge rounded-pill text-bg-success px-3 py-2 text-uppercase">
+                                    <span class="badge rounded-pill text-bg-success px-3 py-2">
                                         Returned
                                     </span>
                                 @elseif($loan->status == 'late')
-                                    <span class="badge rounded-pill text-bg-danger px-3 py-2 text-uppercase">
+                                    <span class="badge rounded-pill text-bg-danger px-3 py-2">
                                         Late ({{ $lateDays }} days)
                                     </span>
                                 @endif
@@ -190,7 +205,6 @@
                 @else
                     <span class="pagination-btn disabled">&raquo;</span>
                 @endif
-
             </div>
         </div>
     </div>
@@ -238,6 +252,32 @@
         .loan-table tbody td {
             padding: 12px 24px;
             vertical-align: middle;
+        }
+
+        .book-cover {
+            width: 60px;
+            height: 85px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+            flex-shrink: 0;
+        }
+
+        .cover-placeholder {
+            width: 60px;
+            height: 85px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #03346E 0%, #0f9b8e 100%);
+        }
+
+        https: //cdn.gramedia.com/uploads/items/9786020633176_.Atomic_Habit.jpg
+
+        .cover-placeholder i {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, .35);
         }
 
         .pagination-wrapper {

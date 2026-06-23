@@ -1,21 +1,88 @@
 @extends('base.base')
 
 @section('content')
-    {{-- Search --}}
-    <div class="search-box mb-4">
-        <i class="fa-solid fa-magnifying-glass search-icon"></i>
-        <input type="text" id="bookSearch" class="form-control search-input" placeholder="Search books by title or author…"
-            autocomplete="off">
-    </div>
-
     {{-- Category filter pills --}}
     <div class="category-pills mb-4" id="categoryPills">
-        <button type="button" class="pill-btn active" data-category="all">All</button>
+        <a href="{{ route('wishlist', [
+            'search' => request('search'),
+            'sort' => request('sort'),
+            'status' => request('status'),
+        ]) }}"
+            class="pill-btn {{ !request('category') ? 'active' : '' }}">
+            All
+        </a>
+
         @foreach ($categories as $category)
-            <button type="button" class="pill-btn" data-category="{{ $category->slug }}">
+            <a href="{{ route('home', [
+                'category' => $category->slug,
+                'search' => request('search'),
+                'sort' => request('sort'),
+                'status' => request('status'),
+            ]) }}"
+                class="pill-btn {{ request('category') == $category->slug ? 'active' : '' }}">
                 {{ $category->name }}
-            </button>
+            </a>
         @endforeach
+    </div>
+
+    <div class="row g-3 align-items-stretch mb-4">
+        {{-- Search --}}
+        <div class="col-12 col-lg">
+            <form method="GET" action="{{ route('wishlist') }}" class="search-box h-100">
+
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+
+                @if (request('category'))
+                    <input type="hidden" name="category" value="{{ request('category') }}">
+                @endif
+
+                @if (request('status'))
+                    <input type="hidden" name="status" value="{{ request('status') }}">
+                @endif
+
+                @if (request('sort'))
+                    <input type="hidden" name="sort" value="{{ request('sort') }}">
+                @endif
+
+                <input type="text" name="search" value="{{ request('search') }}" class="form-control search-input"
+                    placeholder="Search books by title or author…" autocomplete="off"
+                    onkeydown="if(event.key === 'Enter') this.form.submit()">
+            </form>
+        </div>
+
+        {{-- Filter --}}
+        <div class="col-12 col-lg-auto">
+            <form method="GET" action="{{ route('wishlist') }}" class="d-flex flex-column flex-md-row gap-3 h-100">
+
+                @if (request('search'))
+                    <input type="hidden" name="search" value="{{ request('search') }}">
+                @endif
+
+                @if (request('category'))
+                    <input type="hidden" name="category" value="{{ request('category') }}">
+                @endif
+
+                <select name="sort" class="form-select filter-control" onchange="this.form.submit()">
+                    <option value="az" {{ request('sort') == 'az' ? 'selected' : '' }}>A → Z</option>
+                    <option value="za" {{ request('sort') == 'za' ? 'selected' : '' }}>Z → A</option>
+                    <option value="newest" {{ request('sort') == 'newest' ? 'selected' : '' }}>Newest</option>
+                    <option value="oldest" {{ request('sort') == 'oldest' ? 'selected' : '' }}>Oldest</option>
+                </select>
+
+                <select name="status" class="form-select filter-control" onchange="this.form.submit()">
+                    <option value="">All Status</option>
+                    <option value="available" {{ request('status') == 'available' ? 'selected' : '' }}>Available</option>
+                    <option value="limited" {{ request('status') == 'limited' ? 'selected' : '' }}>Limited</option>
+                    <option value="out_of_stock" {{ request('status') == 'out_of_stock' ? 'selected' : '' }}>Out of Stock
+                    </option>
+                </select>
+
+                <a href="{{ route('wishlist') }}"
+                    class="btn button-light filter-control d-flex align-items-center justify-content-center">
+                    Reset
+                </a>
+            </form>
+        </div>
     </div>
 
     {{-- Book grid --}}
@@ -81,13 +148,80 @@
         @endforelse
     </div>
 
-    <div id="emptyState" class="text-center text-muted py-5 d-none">
-        No results found.
+    <div class="pagination-wrapper mt-4">
+        <div class="text-secondary">
+            Showing {{ $books->firstItem() ?? 0 }}
+            to {{ $books->lastItem() ?? 0 }}
+            of {{ $books->total() }} results
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+            {{-- Previous --}}
+            @if ($books->onFirstPage())
+                <span class="pagination-btn disabled">&laquo;</span>
+            @else
+                <a href="{{ $books->previousPageUrl() }}" class="pagination-btn">
+                    &laquo;
+                </a>
+            @endif
+
+            {{-- Page Numbers --}}
+            @foreach ($books->getUrlRange(1, $books->lastPage()) as $page => $url)
+                @if ($page == $books->currentPage())
+                    <span class="pagination-btn active">{{ $page }}</span>
+                @else
+                    <a href="{{ $url }}" class="pagination-btn">
+                        {{ $page }}
+                    </a>
+                @endif
+            @endforeach
+
+            {{-- Next --}}
+            @if ($books->hasMorePages())
+                <a href="{{ $books->nextPageUrl() }}" class="pagination-btn">
+                    &raquo;
+                </a>
+            @else
+                <span class="pagination-btn disabled">&raquo;</span>
+            @endif
+        </div>
     </div>
 
     <style>
         .search-box {
             position: relative;
+        }
+
+        .search-input {
+            padding: 14px 14px 14px 48px;
+        }
+
+        .search-input:focus {
+            box-shadow: none;
+            border-color: #03346E;
+        }
+
+        .search-input,
+        .filter-control {
+            height: 50px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .filter-control {
+            min-width: 160px;
+        }
+
+        @media (max-width: 991.98px) {
+
+            .filter-control {
+                width: 100%;
+                min-width: unset;
+            }
+
+            .button-light {
+                width: 100%;
+            }
         }
 
         .search-icon {
@@ -96,18 +230,6 @@
             top: 50%;
             transform: translateY(-50%);
             color: #9ca3af;
-        }
-
-        .search-input {
-            padding: 14px 14px 14px 48px;
-            border-radius: 12px;
-            border: 1px solid #e5e7eb;
-            font-size: 1rem;
-        }
-
-        .search-input:focus {
-            box-shadow: none;
-            border-color: #03346E;
         }
 
         .category-pills {
@@ -134,6 +256,15 @@
         .pill-btn.active {
             background: #03346E;
             color: #fff;
+        }
+
+        .pill-btn,
+        .pill-btn:hover,
+        .pill-btn:focus,
+        .pill-btn:active,
+        .pill-btn:visited {
+            text-decoration: none !important;
+            outline: none !important;
         }
 
         .book-card {
@@ -246,83 +377,69 @@
             margin-bottom: 0;
         }
 
-        .stock-row {
+        .pagination-wrapper {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
-            margin-top: 6px;
+            padding-top: 12px;
+            border-top: 1px solid #eef0f2;
         }
 
-        .btn-borrow {
-            background: #03346E;
+        .pagination-btn {
+            min-width: 40px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            background: #fff;
+            color: #495057;
+            text-decoration: none;
+
+            transition: all .15s ease;
+        }
+
+        .pagination-btn:hover {
+            background: #f8f9fb;
+            border-color: #adb5bd;
+        }
+
+        .pagination-btn.active {
+            background: #0d6efd;
+            border-color: #0d6efd;
             color: #fff;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 10px;
-            font-size: 0.85rem;
             font-weight: 600;
-            transition: 0.2s ease;
         }
 
-        .btn-borrow:hover {
-            background: #02244d;
+        .pagination-btn.disabled {
+            opacity: .5;
+            background: #fff;
         }
 
-        .btn-borrow:disabled {
-            background: #cbd5e1;
+        @media (max-width: 768px) {
+            .pagination-wrapper {
+                flex-direction: column;
+                gap: 12px;
+                align-items: center;
+            }
         }
     </style>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const pills = document.querySelectorAll('.pill-btn');
-            const items = document.querySelectorAll('.book-item');
-            const searchInput = document.getElementById('bookSearch');
-            const emptyState = document.getElementById('emptyState');
-            let activeCategory = 'all';
-
-            function applyFilter() {
-                const keyword = searchInput.value.trim().toLowerCase();
-                let visibleCount = 0;
-
-                items.forEach(function(item) {
-                    const matchesCategory = activeCategory === 'all' || item.dataset.category ===
-                        activeCategory;
-                    const matchesSearch = !keyword ||
-                        item.dataset.title.includes(keyword) ||
-                        item.dataset.author.includes(keyword);
-                    const visible = matchesCategory && matchesSearch;
-                    item.style.display = visible ? '' : 'none';
-                    if (visible) visibleCount++;
-                });
-
-                emptyState.classList.toggle('d-none', visibleCount !== 0);
-            }
-
-            pills.forEach(function(pill) {
-                pill.addEventListener('click', function() {
-                    pills.forEach(function(p) {
-                        p.classList.remove('active');
-                    });
-                    this.classList.add('active');
-                    activeCategory = this.dataset.category;
-                    applyFilter();
-                });
-            });
-
-            searchInput.addEventListener('input', applyFilter);
-
-            document.querySelectorAll('.favorite-form').forEach(form => {
-                form.addEventListener('submit', function() {
-                    const btn = this.querySelector('.favorite-btn');
-                    const icon = btn.querySelector('i');
-
-                    btn.classList.toggle('active');
-                    icon.classList.toggle('fa-regular');
-                    icon.classList.toggle('fa-solid');
-                });
-            });
-        });
-    </script>
 @endsection
+
+@push('scripts')
+    @if (session('success'))
+        <script>
+            Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'success',
+                title: "{{ session('success') }}",
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true
+            });
+        </script>
+    @endif
+@endpush
