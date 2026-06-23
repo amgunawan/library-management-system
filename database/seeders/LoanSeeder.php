@@ -2,22 +2,41 @@
 
 namespace Database\Seeders;
 
-use App\Models\Loan;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class LoanSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        Loan::create([
-            'user_id' => 2,
-            'book_id' => 7,
-            'loan_date' => now(),
-            'due_date' => now()->addDays(7),
-            'status' => 'borrowed'
+        DB::table('loans')->insert([
+            [
+                'user_id' => 2,
+                'book_id' => 3,
+                'loan_date' => now()->subDay()->subDays(7),
+                'due_date' => now()->subDay(),
+                'status' => 'late',
+                'created_at' => now()->subDay()->subDays(7),
+                'updated_at' => now()->subDay()->subDays(7),
+            ],
+            [
+                'user_id' => 2,
+                'book_id' => 4,
+                'loan_date' => now()->subDays(2),
+                'due_date' => now()->subDays(2)->addDays(7),
+                'status' => 'returned',
+                'created_at' => now()->subDays(2),
+                'updated_at' => now()->subDays(2),
+            ],
+            [
+                'user_id' => 2,
+                'book_id' => 7,
+                'loan_date' => now(),
+                'due_date' => now()->addDays(7),
+                'status' => 'borrowed',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
         ]);
     }
 }

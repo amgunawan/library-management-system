@@ -125,47 +125,68 @@
                 </h4>
 
                 <hr>
-                <form action="{{ route('loan-book', $book->id) }}" method="POST">
-                    @csrf
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <label class="form-label fw-bold">Borrowing Start Date</label>
-                            <input type="date" class="form-control" id="borrow_date" name="borrow_date"
-                                min="{{ now()->format('Y-m-d') }}" value="{{ now()->format('Y-m-d') }}">
-                            <small id="borrow_date_error" class="text-danger d-none">
-                                Borrow date cannot be earlier than today.
-                            </small>
+
+                @if ($hasLateLoan)
+                    <div class="alert alert-danger p-5 text-center rounded-4 m-0">
+                        <div class="mb-3">
+                            <i class="fa-solid fa-triangle-exclamation fa-3x text-danger"></i>
                         </div>
 
-                        <div class="col-md-6">
-                            <label class="form-label fw-bold">Return Deadline</label>
-                            <div class="border rounded-3 p-2 bg-light" style="color: #03346E;">
-                                <i class="fa-regular fa-clock me-2 text-primary"></i>
-                                <strong id="return_deadline"></strong>
+                        <h4 class="fw-bold">Form Locked! Borrowing Access Suspended</h4>
+
+                        <p class="mt-3 text-danger custom-padding">
+                            The system has detected that you have books that are <strong>past their return
+                                deadline</strong>. In accordance with library regulations, you are not allowed to borrow
+                            new books until all overdue items are returned.
+                        </p>
+
+                        <a href="{{ route('loan-history') }}" class="btn btn-danger mt-3 px-4 py-2 rounded-pill">
+                            Loan History
+                            <i class="fa-solid fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                @else
+                    <form action="{{ route('loan-book', $book->id) }}" method="POST">
+                        @csrf
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Borrowing Start Date</label>
+                                <input type="date" class="form-control" id="borrow_date" name="borrow_date"
+                                    min="{{ now()->format('Y-m-d') }}" value="{{ now()->format('Y-m-d') }}">
+                                <small id="borrow_date_error" class="text-danger d-none">
+                                    Borrow date cannot be earlier than today.
+                                </small>
                             </div>
 
-                            <small class="text-secondary fst-italic">* Standard borrowing period is limited to 7
-                                days.</small>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Return Deadline</label>
+                                <div class="border rounded-3 p-2 bg-light" style="color: #03346E;">
+                                    <i class="fa-regular fa-clock me-2 text-primary"></i>
+                                    <strong id="return_deadline"></strong>
+                                </div>
+
+                                <small class="text-secondary fst-italic">* Standard borrowing period is limited to 7
+                                    days.</small>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="alert alert-warning mt-3">
-                        <i class="fa-solid fa-circle-info me-2"></i>
-                        By borrowing this book, you agree to take proper care of it and return it on or before the specified
-                        due date. Late returns are subject to a penalty of <strong>IDR 2,000 per day</strong>.
-                    </div>
+                        <div class="form-check mt-3">
+                            <input class="form-check-input" type="checkbox" id="agreeTerms">
+                            <label class="form-check-label" for="agreeTerms">
+                                By borrowing this book, you agree to take proper care of it and return it on or before the
+                                specified due date.
+                            </label>
+                        </div>
 
-                    <div class="d-flex gap-3 mt-4">
+                        <div class="d-flex gap-3 mt-4">
+                            <button type="submit" class="btn button-primary px-4" id="createLoanBtn" disabled>
+                                Create Loan
+                            </button>
 
-
-                        <button type="submit" class="btn button-primary px-4">
-                            <i class="fa-solid fa-check me-2"></i>
-                            Confirm & Create Loan
-                        </button>
-
-                        <a href="{{ route('home') }}" class="btn button-light px-5">Cancel</a>
-                    </div>
-                </form>
+                            <a href="{{ route('home') }}" class="btn button-light px-4">Cancel</a>
+                        </div>
+                    </form>
+                @endif
             </div>
         </div>
     @endif
@@ -190,6 +211,7 @@
         .book-card {
             background: #fff;
             border-radius: 16px;
+            overflow: hidden;
             border: 1px solid #eef0f2;
             box-shadow: 0 1px 3px rgba(0, 0, 0, .04);
             height: 100%;
@@ -235,6 +257,25 @@
             padding: 0.5rem 0.75rem;
             font-size: 1rem;
         }
+
+        .custom-padding {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .custom-padding {
+                padding-left: 2.5rem;
+                padding-right: 2.5rem;
+            }
+        }
+
+        @media (min-width: 1600px) {
+            .custom-padding {
+                padding-left: 20rem;
+                padding-right: 20rem;
+            }
+        }
     </style>
 
     <script>
@@ -276,6 +317,13 @@
                 errorText.classList.add('d-none');
                 updateDeadline();
             });
+        });
+
+        const checkbox = document.getElementById('agreeTerms');
+        const button = document.getElementById('createLoanBtn');
+
+        checkbox.addEventListener('change', function() {
+            button.disabled = !this.checked;
         });
     </script>
 @endsection

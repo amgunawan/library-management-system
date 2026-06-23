@@ -165,7 +165,7 @@
         }
 
         .book-card:hover .book-title {
-            color: rgb(9, 103, 217);
+            color: #0d6efd;
 
         }
 

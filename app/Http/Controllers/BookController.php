@@ -24,9 +24,15 @@ class BookController extends Controller
                 ->toArray();
         }
 
+        $hasLateLoan = DB::table('loans')
+            ->where('user_id', Auth::id())
+            ->where('status', 'late')
+            ->exists();
+
         return view('user.book-detail', [
             'book' => $book,
             'favoriteBookIds' => $favoriteBookIds,
+            'hasLateLoan' => $hasLateLoan,
         ]);
     }
 
@@ -36,8 +42,18 @@ class BookController extends Controller
             'borrow_date' => 'required|date',
         ]);
 
-        DB::transaction(function () use ($request, $book) {
+        $hasLateLoan = DB::table('loans')
+            ->where('user_id', Auth::id())
+            ->where('status', 'late')
+            ->exists();
 
+        if ($hasLateLoan) {
+            return redirect()
+                ->back()
+                ->with('error', 'You cannot borrow books because you still have overdue loans.');
+        }
+
+        DB::transaction(function () use ($request, $book) {
             if ($book->available_stock <= 0) {
                 throw new \Exception('Book is out of stock.');
             }
@@ -56,7 +72,7 @@ class BookController extends Controller
         });
 
         return redirect()
-            ->route('home')
+            ->route('loan-history')
             ->with('success', 'Book loan created successfully.');
     }
 }
