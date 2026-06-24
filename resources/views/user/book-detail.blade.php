@@ -1,17 +1,31 @@
 @extends('base.base')
 
 @section('content')
+    {{-- Tabs --}}
+    <ul class="nav catalog-tabs mb-4">
+        <li class="nav-item">
+            <a class="nav-link active" href="{{ route('home') }}"><i class="fa-regular fa-bookmark me-2"></i>Collection
+                Catalog</a>
+        </li>
+        @auth
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('loan-history') }}"><i class="fas fa-history me-2"></i>Loan History</a>
+            </li>
+        @endauth
+    </ul>
+
     {{-- Back Button --}}
-    <a href="{{ route('home') }}" class="pill-btn">
+    <a href="{{ route('home') }}" class="pill-btn px-3 py-2">
         <i class="fa-solid fa-arrow-left me-2"></i>
-        Back to Catalog
+        Back
     </a>
 
     <div class="book-card mt-4 p-2">
         <div class="text-center p-4">
             <div class="book-cover mb-4">
                 @if ($book->cover_url)
-                    <img src="{{ $book->cover_url }}" alt="Book cover {{ $book->title }}" class="cover-image" loading="lazy">
+                    <img src="{{ $book->cover_url }}" alt="Book cover {{ $book->title }}" class="cover-image"
+                        loading="lazy">
                 @else
                     <div class="cover-placeholder">
                         <i class="fa-solid fa-book-open"></i>
@@ -108,7 +122,7 @@
 
                 <div class="col-md-6">
                     <div class="bg-light rounded-4 p-3">
-                        <div class="text-secondary">Category</div>
+                        <div class="text-secondary">Genre</div>
                         <div class="fw-bold fs-5">{{ $book->category->name }}</div>
                     </div>
                 </div>
@@ -127,7 +141,7 @@
                 <hr>
 
                 @if ($hasLateLoan)
-                    <div class="alert alert-danger p-5 text-center rounded-4 m-0">
+                    <div class="bg-danger-subtle border border-danger p-5 text-center rounded-4 m-0">
                         <div class="mb-3">
                             <i class="fa-solid fa-triangle-exclamation fa-3x text-danger"></i>
                         </div>
@@ -152,17 +166,16 @@
                             <div class="col-md-6">
                                 <label class="form-label fw-bold">Borrowing Start Date</label>
                                 <input type="date" class="form-control" id="borrow_date" name="borrow_date"
-                                    min="{{ now()->format('Y-m-d') }}" value="{{ now()->format('Y-m-d') }}">
-                                <small id="borrow_date_error" class="text-danger d-none">
-                                    Borrow date cannot be earlier than today.
-                                </small>
+                                    value="{{ now()->format('Y-m-d') }}" readonly>
                             </div>
 
                             <div class="col-md-6">
                                 <label class="form-label fw-bold">Return Deadline</label>
                                 <div class="border rounded-3 p-2 bg-light" style="color: #03346E;">
                                     <i class="fa-regular fa-clock me-2 text-primary"></i>
-                                    <strong id="return_deadline"></strong>
+                                    <strong>
+                                        {{ \Carbon\Carbon::now()->addDays(7)->format('l, d F Y') }}
+                                    </strong>
                                 </div>
 
                                 <small class="text-secondary fst-italic">* Standard borrowing period is limited to 7
@@ -193,12 +206,13 @@
 
     <style>
         .pill-btn {
+            display: inline-block;
             border: none;
             background: #e9ecef;
             color: #374151;
             font-weight: 600;
-            padding: 10px 22px;
             border-radius: 999px;
+            border: 2px solid #374151;
             font-size: 0.95rem;
             transition: background .15s ease, color .15s ease;
             text-decoration: none;
@@ -258,6 +272,11 @@
             font-size: 1rem;
         }
 
+        #borrow_date:focus {
+            box-shadow: none;
+            border-color: #03346E;
+        }
+
         .custom-padding {
             padding-left: 1rem;
             padding-right: 1rem;
@@ -279,46 +298,6 @@
     </style>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-
-            const borrowDateInput = document.getElementById('borrow_date');
-            const returnDeadline = document.getElementById('return_deadline');
-            const errorText = document.getElementById('borrow_date_error');
-            const today = new Date().toISOString().split('T')[0];
-
-            function updateDeadline() {
-                const date = new Date(borrowDateInput.value);
-
-                if (isNaN(date.getTime())) return;
-
-                date.setDate(date.getDate() + 7);
-
-                returnDeadline.textContent = date.toLocaleDateString('en-US', {
-                    weekday: 'long',
-                    day: '2-digit',
-                    month: 'long',
-                    year: 'numeric'
-                });
-            }
-
-            updateDeadline();
-
-            borrowDateInput.addEventListener('change', function() {
-
-                if (this.value < today) {
-                    this.value = today;
-
-                    errorText.classList.remove('d-none');
-
-                    updateDeadline();
-                    return;
-                }
-
-                errorText.classList.add('d-none');
-                updateDeadline();
-            });
-        });
-
         const checkbox = document.getElementById('agreeTerms');
         const button = document.getElementById('createLoanBtn');
 

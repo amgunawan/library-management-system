@@ -60,7 +60,7 @@ class BookSeeder extends Seeder
                 'title' => "Bumi Manusia",
                 'author' => 'Pramoedya Ananta Toer',
                 'category' => 'fiction',
-                'isbn' => '9798659120',
+                'isbn' => '9789799731234',
                 'publisher' => 'Hasta Mitra',
                 'published_year' => 1980,
                 'description' => 'A historical novel about the indigenous struggle during the Dutch colonial era.',

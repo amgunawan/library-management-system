@@ -21,6 +21,9 @@
     {{-- Sweet Alert --}}
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
+    {{-- Chart.js --}}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
     {{-- Google Fonts (Inter) --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,18 +58,19 @@
         }
 
         .button-light {
-            background-color: #03336e14;
+            background-color: white;
             color: #03346E;
+            border: 2px solid #03346E;
         }
 
         .button-light:hover,
         .button-light:active {
-            background-color: #03336e1c !important;
+            background-color: #f0f0f0 !important;
             color: #03346E !important;
             box-shadow: none !important;
             transform: none !important;
             text-decoration: none !important;
-            border-color: none !important;
+            border: 2px solid #03346E;
         }
 
         .catalog-tabs {

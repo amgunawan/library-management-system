@@ -28,8 +28,8 @@
             <div class="container-fluid px-4 px-md-5">
                 <div class="justify-content-between d-flex align-items-center py-3">
                     <span>
-                        <a href="{{ route('home') }}" class="text-white d-flex align-items-center gap-3"
-                            style="text-decoration: none;">
+                        <a href="{{ auth()->check() && auth()->user()->role === 'admin' ? route('admin.dashboard') : route('home') }}"
+                            class="text-white d-flex align-items-center gap-3" style="text-decoration: none;">
                             <i class="fa-solid fa-book fs-3"></i>
                             <div class="d-flex flex-column">
                                 <span class="fw-bold fs-5">LibraryHub</span>
@@ -40,9 +40,13 @@
 
                     <span>
                         <div class="d-flex align-items-center gap-4">
-                            <a href="{{ route('wishlist') }}" class="text-white">
-                                <i class="fas fa-heart fs-5"></i>
-                            </a>
+                            @auth
+                                @if (Auth::user()->role === 'user')
+                                    <a href="{{ route('wishlist') }}" class="text-white">
+                                        <i class="fas fa-heart fs-5"></i>
+                                    </a>
+                                @endif
+                            @endauth
 
                             @auth
                                 <div class="d-flex align-items-center text-white">

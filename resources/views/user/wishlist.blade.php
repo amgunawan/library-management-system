@@ -8,18 +8,18 @@
             'sort' => request('sort'),
             'status' => request('status'),
         ]) }}"
-            class="pill-btn {{ !request('category') ? 'active' : '' }}">
+            class="pill-btn px-3 py-2 {{ !request('category') ? 'active' : '' }}">
             All
         </a>
 
         @foreach ($categories as $category)
-            <a href="{{ route('home', [
+            <a href="{{ route('wishlist', [
                 'category' => $category->slug,
                 'search' => request('search'),
                 'sort' => request('sort'),
                 'status' => request('status'),
             ]) }}"
-                class="pill-btn {{ request('category') == $category->slug ? 'active' : '' }}">
+                class="pill-btn px-3 py-2 {{ request('category') == $category->slug ? 'active' : '' }}">
                 {{ $category->name }}
             </a>
         @endforeach
@@ -62,14 +62,14 @@
                     <input type="hidden" name="category" value="{{ request('category') }}">
                 @endif
 
-                <select name="sort" class="form-select filter-control" onchange="this.form.submit()">
+                <select name="sort" class="sort-input form-select filter-control" onchange="this.form.submit()">
                     <option value="az" {{ request('sort') == 'az' ? 'selected' : '' }}>A → Z</option>
                     <option value="za" {{ request('sort') == 'za' ? 'selected' : '' }}>Z → A</option>
                     <option value="newest" {{ request('sort') == 'newest' ? 'selected' : '' }}>Newest</option>
                     <option value="oldest" {{ request('sort') == 'oldest' ? 'selected' : '' }}>Oldest</option>
                 </select>
 
-                <select name="status" class="form-select filter-control" onchange="this.form.submit()">
+                <select name="status" class="status-input form-select filter-control" onchange="this.form.submit()">
                     <option value="">All Status</option>
                     <option value="available" {{ request('status') == 'available' ? 'selected' : '' }}>Available</option>
                     <option value="limited" {{ request('status') == 'limited' ? 'selected' : '' }}>Limited</option>
@@ -122,7 +122,7 @@
                         <h3 class="book-title">{{ $book->title }}</h3>
                         <p class="book-author">{{ $book->author }}</p>
 
-                        <p class="book-meta">Category: <span>{{ $book->category->name }}</span></p>
+                        <p class="book-meta">Genre: <span>{{ $book->category->name }}</span></p>
 
                         <hr>
 
@@ -196,7 +196,9 @@
             padding: 14px 14px 14px 48px;
         }
 
-        .search-input:focus {
+        .search-input:focus,
+        .sort-input:focus,
+        .status-input:focus {
             box-shadow: none;
             border-color: #03346E;
         }
@@ -243,7 +245,6 @@
             background: #e9ecef;
             color: #374151;
             font-weight: 600;
-            padding: 10px 22px;
             border-radius: 999px;
             font-size: 0.95rem;
             transition: background .15s ease, color .15s ease;
@@ -437,6 +438,7 @@
                 icon: 'success',
                 title: "{{ session('success') }}",
                 showConfirmButton: false,
+                showCloseButton: true,
                 timer: 3000,
                 timerProgressBar: true
             });

@@ -1,10 +1,13 @@
 <?php
 
+use App\Http\Controllers\AdminBookController;
+use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\AdminLoanController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\ForgotPasswordController;
-use App\Http\Controllers\LoanController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LoanController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\WishlistController;
 use Illuminate\Http\Request;
@@ -14,20 +17,24 @@ use Illuminate\Support\Facades\Route;
 // Public route
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
+// Admin role
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/admin', [AdminDashboardController::class, 'index'])
+        ->name('admin.dashboard');
+});
+
 // Protected route
 Route::middleware(['auth'])->group(function () {
+    // User role
     Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist');
     Route::post('/wishlist/toggle', [WishlistController::class, 'toggle'])->name('wishlist.toggle');
     Route::get('/books/{book}', [BookController::class, 'index'])->name('book.details');
     Route::post('/loans/{book}', [BookController::class, 'loan'])->name('loan-book');
     Route::get('/loan-history', [LoanController::class, 'index'])->name('loan-history');
-});
 
-// Admin & user role
-Route::middleware(['auth', 'role:admin'])->group(function () {
-    Route::get('/admin/dashboard', function () {
-        return view('admin.dashboard');
-    })->name('admin.dashboard');
+    // Admin role
+    Route::get('/book-management', [AdminBookController::class, 'index'])->name('admin.book-management');
+    Route::get('/loan-transactions', [AdminLoanController::class, 'index'])->name('admin.loan-transactions');
 });
 
 // Login
@@ -47,14 +54,30 @@ Route::post('/logout', function () {
         ->with('success', 'You have been logged out successfully.');
 })->name('logout');
 
+// Register
+Route::get('/register', function () {
+    return view('auth.register');
+})->name('auth.register');
+
+Route::post('/register', [RegisterController::class, 'register'])->name('register');
+
+Route::post('/verify-register-otp', [RegisterController::class, 'verifyOtp'])
+    ->name('verify-register-otp');
+
+Route::post('/resend-register-otp', [RegisterController::class, 'resendOtp'])
+    ->name('resend-register-otp');
+
+Route::get('/set-password', function () {
+    return view('auth.set-password');
+})->name('set-password');
+
+Route::post('/set-password', [RegisterController::class, 'accountRegister'])
+    ->name('account-register');
+
 // Forgot password
 Route::get('/forgot-password', function () {
     return view('auth.forgot-password');
 })->name('auth.forgot-password');
-
-Route::get('/register', function () {
-    return view('auth.register');
-})->name('auth.register');
 
 Route::post('/forgot-password/send-otp', [ForgotPasswordController::class, 'sendOtp'])
     ->name('forgot-password.send-otp');
@@ -77,19 +100,3 @@ Route::get('/reset-password', function () {
 
 Route::post('/reset-password', [ForgotPasswordController::class, 'resetPassword'])
     ->name('reset-password.update');
-
-// Register
-Route::post('/register', [RegisterController::class, 'register'])->name('register');
-
-Route::post('/verify-register-otp', [RegisterController::class, 'verifyOtp'])
-    ->name('verify-register-otp');
-
-Route::post('/resend-register-otp', [RegisterController::class, 'resendOtp'])
-    ->name('resend-register-otp');
-
-Route::get('/set-password', function () {
-    return view('auth.set-password');
-})->name('set-password');
-
-Route::post('/set-password', [RegisterController::class, 'accountRegister'])
-    ->name('account-register');

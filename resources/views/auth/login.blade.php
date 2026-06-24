@@ -46,6 +46,7 @@
                 icon: 'success',
                 title: "{{ session('success') }}",
                 showConfirmButton: false,
+                showCloseButton: true,
                 timer: 3000,
                 timerProgressBar: true
             });

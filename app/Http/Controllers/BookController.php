@@ -53,18 +53,16 @@ class BookController extends Controller
                 ->with('error', 'You cannot borrow books because you still have overdue loans.');
         }
 
-        DB::transaction(function () use ($request, $book) {
+        DB::transaction(function () use ($book) {
             if ($book->available_stock <= 0) {
                 throw new \Exception('Book is out of stock.');
             }
 
-            $borrowDate = Carbon::parse($request->borrow_date);
-
             Loan::create([
                 'user_id'   => Auth::id(),
                 'book_id'   => $book->id,
-                'loan_date' => $borrowDate,
-                'due_date'  => $borrowDate->copy()->addDays(7),
+                'loan_date' => now(),
+                'due_date'  => now()->addDays(7),
                 'status'    => 'borrowed',
             ]);
 

@@ -25,10 +25,8 @@
                     </small>
                     @if ($activeCount == 0)
                         <h4 class="mb-0 fw-bold">-</h4>
-                    @elseif($activeCount == 1)
-                        <h4 class="mb-0 fw-bold">{{ $activeCount }} Book</h4>
                     @else
-                        <h4 class="mb-0 fw-bold">{{ $activeCount }} Books</h4>
+                        <h4 class="mb-0 fw-bold">{{ $activeCount }}</h4>
                     @endif
                 </div>
             </div>
@@ -45,10 +43,8 @@
                     </small>
                     @if ($overdueCount == 0)
                         <h4 class="mb-0 fw-bold">-</h4>
-                    @elseif($overdueCount == 1)
-                        <h4 class="mb-0 fw-bold">{{ $overdueCount }} Book</h4>
                     @else
-                        <h4 class="mb-0 fw-bold">{{ $overdueCount }} Books</h4>
+                        <h4 class="mb-0 fw-bold">{{ $overdueCount }}</h4>
                     @endif
                 </div>
             </div>
@@ -65,10 +61,8 @@
                     </small>
                     @if ($returnedCount == 0)
                         <h4 class="mb-0 fw-bold">-</h4>
-                    @elseif($returnedCount == 1)
-                        <h4 class="mb-0 fw-bold">{{ $returnedCount }} Book</h4>
                     @else
-                        <h4 class="mb-0 fw-bold">{{ $returnedCount }} Books</h4>
+                        <h4 class="mb-0 fw-bold">{{ $returnedCount }}</h4>
                     @endif
                 </div>
             </div>
@@ -81,7 +75,7 @@
                 <thead>
                     <tr>
                         <th class="text-secondary fw-semibold">Book Details</th>
-                        <th class="text-secondary fw-semibold">Category</th>
+                        <th class="text-secondary fw-semibold">Genre</th>
                         <th class="text-secondary fw-semibold">Loan Date</th>
                         <th class="text-secondary fw-semibold">Due Date</th>
                         <th class="text-secondary fw-semibold">Status</th>
@@ -91,11 +85,13 @@
                 <tbody>
                     @forelse($loans as $loan)
                         @php
+                            $dueDate = \Carbon\Carbon::parse($loan->due_date);
+
                             $isLate =
                                 $loan->status === 'late' ||
-                                ($loan->status === 'borrowed' && \Carbon\Carbon::parse($loan->due_date)->isPast());
+                                ($loan->status === 'borrowed' && $dueDate->isBefore(today()));
 
-                            $lateDays = $isLate ? (int) \Carbon\Carbon::parse($loan->due_date)->diffInDays(now()) : 0;
+                            $lateDays = $isLate ? $dueDate->diffInDays(today()) : 0;
                         @endphp
 
                         <tr>
@@ -110,16 +106,18 @@
                                         </div>
                                     @endif
 
-
                                     <div>
-                                        <h5 class="fw-bold m-0">{{ $loan->book->title }}</h5>
+                                        <h5 class="fw-bold m-0" style="color: #03346E;">{{ $loan->book->title }}</h5>
                                         <p class="text-secondary m-0">{{ $loan->book->author }}</p>
                                     </div>
                                 </div>
                             </td>
 
-                            <td>{{ $loan->book->category->name }}</td>
-
+                            <td>
+                                <span
+                                    class="badge rounded-pill text-secondary border border-secondary 
+                                    px-3 py-2">{{ $loan->book->category->name }}
+                                </span>
                             <td>
                                 {{ \Carbon\Carbon::parse($loan->loan_date)->translatedFormat('l, j F Y') }}
                             </td>
@@ -143,15 +141,15 @@
 
                             <td>
                                 @if ($loan->status == 'borrowed')
-                                    <span class="badge rounded-pill text-bg-warning px-3 py-2">
+                                    <span class="badge rounded-pill text-primary border border-primary px-3 py-2">
                                         Borrowed
                                     </span>
                                 @elseif($loan->status == 'returned')
-                                    <span class="badge rounded-pill text-bg-success px-3 py-2">
+                                    <span class="badge rounded-pill text-success border border-success px-3 py-2">
                                         Returned
                                     </span>
                                 @elseif($loan->status == 'late')
-                                    <span class="badge rounded-pill text-bg-danger px-3 py-2">
+                                    <span class="badge rounded-pill text-danger border border-danger px-3 py-2">
                                         Late ({{ $lateDays }} days)
                                     </span>
                                 @endif
@@ -159,7 +157,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="text-center py-5">
+                            <td colspan="12" class="text-center text-muted py-5">
                                 No loan history found.
                             </td>
                         </tr>
@@ -176,7 +174,6 @@
             </div>
 
             <div class="d-flex align-items-center gap-2">
-
                 {{-- Previous --}}
                 @if ($loans->onFirstPage())
                     <span class="pagination-btn disabled">&laquo;</span>
@@ -217,7 +214,6 @@
             border: 1px solid #eef0f2;
             box-shadow: 0 1px 3px rgba(0, 0, 0, .04);
             height: 100%;
-            transition: transform .15s ease, box-shadow .15s ease;
         }
 
         .icon-box {
@@ -272,8 +268,6 @@
             justify-content: center;
             background: linear-gradient(135deg, #03346E 0%, #0f9b8e 100%);
         }
-
-        https: //cdn.gramedia.com/uploads/items/9786020633176_.Atomic_Habit.jpg
 
         .cover-placeholder i {
             font-size: 1.5rem;
@@ -340,6 +334,7 @@
                 icon: 'success',
                 title: "{{ session('success') }}",
                 showConfirmButton: false,
+                showCloseButton: true,
                 timer: 3000,
                 timerProgressBar: true
             });
