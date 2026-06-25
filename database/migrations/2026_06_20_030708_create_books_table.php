@@ -29,6 +29,7 @@ return new class extends Migration
             $table->unsignedInteger('available_stock')->default(1);
 
             $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['title', 'author']);
         });

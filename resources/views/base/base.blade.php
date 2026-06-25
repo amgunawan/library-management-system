@@ -57,20 +57,69 @@
             text-decoration: none !important;
         }
 
-        .button-light {
+        .button-secondary {
             background-color: white;
             color: #03346E;
-            border: 2px solid #03346E;
+            border: 1px solid #03346E;
         }
 
-        .button-light:hover,
-        .button-light:active {
-            background-color: #f0f0f0 !important;
+        .button-secondary:hover,
+        .button-secondary:active {
+            background-color: #f6f6f6 !important;
             color: #03346E !important;
             box-shadow: none !important;
             transform: none !important;
             text-decoration: none !important;
-            border: 2px solid #03346E;
+            border: 1px solid #03346E;
+        }
+
+        .button-light {
+            background-color: white;
+            color: #6c757d;
+            border: 1px solid #e5e7eb;
+        }
+
+        .button-light:hover,
+        .button-light:active {
+            background-color: #f6f6f6 !important;
+            color: #6c757d !important;
+            box-shadow: none !important;
+            transform: none !important;
+            text-decoration: none !important;
+            border: 1px solid #e5e7eb !important;
+        }
+
+        .category-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .pill-btn {
+            border: none;
+            background: #e9ecef;
+            color: #374151;
+            font-weight: 600;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            text-decoration: none !important;
+            transition: background .15s ease, color .15s ease;
+        }
+
+        .pill-btn:hover {
+            background: #dde1e6;
+        }
+
+        .pill-btn.active {
+            background: #03346E;
+            color: #fff;
+        }
+
+        .pill-btn:hover,
+        .pill-btn:focus,
+        .pill-btn:active,
+        .pill-btn:visited {
+            text-decoration: none !important;
         }
 
         .catalog-tabs {

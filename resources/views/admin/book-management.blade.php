@@ -17,55 +17,55 @@
         </li>
     </ul>
 
-    <div class="row g-3 align-items-center mb-4">
-        {{-- Search --}}
-        <div class="col-12 col-lg-4">
-            <form method="GET" action="" class="search-box h-100">
+    <form method="GET" action="{{ route('admin.book-management') }}">
+        <div class="row g-3 align-items-center mb-4">
+            {{-- Search --}}
+            <div class="col-12 col-lg-4">
+                <div class="search-box h-100">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
 
-                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" name="search" value="{{ request('search') }}" class="form-control search-input"
+                        placeholder="Search books by title or author…" autocomplete="off"
+                        onkeydown="if(event.key === 'Enter') this.form.submit()">
+                </div>
+            </div>
 
-                @if (request('category'))
-                    <input type="hidden" name="category" value="{{ request('category') }}">
-                @endif
+            {{-- Category --}}
+            <div class="col-12 col-lg-2">
+                <select name="category" class="category-input form-select filter-control" onchange="this.form.submit()">
+                    <option value="">All Genres</option>
 
-                <input type="text" name="search" value="{{ request('search') }}" class="form-control search-input"
-                    placeholder="Search books by title or author…" autocomplete="off"
-                    onkeydown="if(event.key === 'Enter') this.form.submit()">
-            </form>
-        </div>
+                    @foreach ($categories as $category)
+                        <option value="{{ $category->id }}" {{ request('category') == $category->id ? 'selected' : '' }}>
+                            {{ $category->name }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
 
-        {{-- Category --}}
-        <div class="col-12 col-lg-2">
-            @if (request('search'))
-                <input type="hidden" name="search" value="{{ request('search') }}">
-            @endif
-
-            <select name="category" class="category-input form-select filter-control" onchange="this.form.submit()">
-                <option value="">All Genres</option>
-
-                @foreach ($categories as $category)
-                    <option value="{{ $category->id }}" {{ request('category') == $category->id ? 'selected' : '' }}>
-                        {{ $category->name }}
-                    </option>
-                @endforeach
-            </select>
-        </div>
-
-        {{-- Right Buttons --}}
-        <div class="col-12 col-lg-6">
-            <div class="d-flex justify-content-lg-end gap-3 flex-wrap">
-                <a href="#" class="btn button-light">
-                    <i class="fa-solid fa-table-cells-large me-2"></i>
-                    Manage Genres
-                </a>
-
-                <a href="#" class="btn button-primary">
-                    <i class="fa-solid fa-plus me-2"></i>
-                    Add New Book
+            <div class="col-12 col-lg-1">
+                <a href="{{ route('admin.book-management') }}"
+                    class="btn button-light filter-control d-flex align-items-center justify-content-center">
+                    Reset
                 </a>
             </div>
+
+            {{-- Right Buttons --}}
+            <div class="col-12 col-lg-5">
+                <div class="d-flex justify-content-lg-end gap-3 flex-wrap">
+                    <a href="#" class="btn button-secondary">
+                        <i class="fa-solid fa-table-cells-large me-2"></i>
+                        Manage Genres
+                    </a>
+
+                    <a href="#" class="btn button-primary">
+                        <i class="fa-solid fa-plus me-2"></i>
+                        Add New Book
+                    </a>
+                </div>
+            </div>
         </div>
-    </div>
+    </form>
 
     <div class="loan-history-card mt-4">
         <div class="table-responsive">
@@ -73,10 +73,10 @@
                 <thead>
                     <tr>
                         <th class="fw-semibold text-secondary" style="width: 15%;">ISBN</th>
-                        <th class="fw-semibold text-secondary" style="width: 25%;">Book Details</th>
+                        <th class="fw-semibold text-secondary" style="width: 30%;">Book Details</th>
                         <th class="fw-semibold text-secondary" style="width: 15%;">Genre</th>
                         <th class="fw-semibold text-secondary" style="width: 15%;">Total Stock</th>
-                        <th class="fw-semibold text-secondary" style="width: 20%;">Status</th>
+                        <th class="fw-semibold text-secondary" style="width: 15%;">Status</th>
                         <th class="fw-semibold text-secondary" style="width: 10%;">Actions</th>
                     </tr>
                 </thead>
@@ -88,8 +88,14 @@
 
                             <td>
                                 <div class="d-flex align-items-center gap-3">
-                                    @if ($book->cover_url)
-                                        <img src="{{ $book->cover_url }}" alt="{{ $book->title }}" class="book-cover">
+                                    @if ($book->cover_image)
+                                        @php
+                                            $coverImage = filter_var($book->cover_image, FILTER_VALIDATE_URL)
+                                                ? $book->cover_image
+                                                : asset('books/' . $book->cover_image);
+                                        @endphp
+
+                                        <img src="{{ $coverImage }}" alt="{{ $book->title }}" class="book-cover">
                                     @else
                                         <div class="cover-placeholder">
                                             <i class="fa-solid fa-book-open"></i>
@@ -127,12 +133,22 @@
                             </td>
 
                             <td>
-                                <div class="btn btn-sm button-primary">
+                                <a href="{{ route('admin.edit-book-details', $book->id) }}"
+                                    class="btn btn-sm button-primary">
                                     <i class="fas fa-edit"></i>
-                                </div>
-                                <div class="btn btn-sm btn-danger">
+                                </a>
+                                {{-- <div class="btn btn-sm btn-danger">
                                     <i class="fas fa-trash"></i>
-                                </div>
+                                </div> --}}
+                                <form action="{{ route('admin.delete-book', $book->id) }}" method="POST" class="d-inline"
+                                    onsubmit="return confirm('Are you sure you want to delete this book?')">
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
                             </td>
                         </tr>
                     @empty
@@ -144,6 +160,45 @@
                     @endforelse
                 </tbody>
             </table>
+        </div>
+
+        <div class="pagination-wrapper">
+            <div class="text-secondary">
+                Showing {{ $books->firstItem() ?? 0 }}
+                to {{ $books->lastItem() ?? 0 }}
+                of {{ $books->total() }} results
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+                {{-- Previous --}}
+                @if ($books->onFirstPage())
+                    <span class="pagination-btn disabled">&laquo;</span>
+                @else
+                    <a href="{{ $books->previousPageUrl() }}" class="pagination-btn">
+                        &laquo;
+                    </a>
+                @endif
+
+                {{-- Page Numbers --}}
+                @foreach ($books->getUrlRange(1, $books->lastPage()) as $page => $url)
+                    @if ($page == $books->currentPage())
+                        <span class="pagination-btn active">{{ $page }}</span>
+                    @else
+                        <a href="{{ $url }}" class="pagination-btn">
+                            {{ $page }}
+                        </a>
+                    @endif
+                @endforeach
+
+                {{-- Next --}}
+                @if ($books->hasMorePages())
+                    <a href="{{ $books->nextPageUrl() }}" class="pagination-btn">
+                        &raquo;
+                    </a>
+                @else
+                    <span class="pagination-btn disabled">&raquo;</span>
+                @endif
+            </div>
         </div>
     </div>
 

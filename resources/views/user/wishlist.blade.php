@@ -92,8 +92,14 @@
                 data-title="{{ strtolower($book->title) }}" data-author="{{ strtolower($book->author) }}">
                 <div class="book-card" onclick="window.location='{{ route('book.details', $book->id) }}'">
                     <div class="book-cover">
-                        @if ($book->cover_url)
-                            <img src="{{ $book->cover_url }}" alt="Book cover {{ $book->title }}" class="cover-image"
+                        @if ($book->cover_image)
+                            @php
+                                $coverImage = filter_var($book->cover_image, FILTER_VALIDATE_URL)
+                                    ? $book->cover_image
+                                    : asset('books/' . $book->cover_image);
+                            @endphp
+
+                            <img src="{{ $coverImage }}" alt="Book cover {{ $book->title }}" class="cover-image"
                                 loading="lazy">
                         @else
                             <div class="cover-placeholder">
@@ -232,40 +238,6 @@
             top: 50%;
             transform: translateY(-50%);
             color: #9ca3af;
-        }
-
-        .category-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .pill-btn {
-            border: none;
-            background: #e9ecef;
-            color: #374151;
-            font-weight: 600;
-            border-radius: 999px;
-            font-size: 0.95rem;
-            transition: background .15s ease, color .15s ease;
-        }
-
-        .pill-btn:hover {
-            background: #dde1e6;
-        }
-
-        .pill-btn.active {
-            background: #03346E;
-            color: #fff;
-        }
-
-        .pill-btn,
-        .pill-btn:hover,
-        .pill-btn:focus,
-        .pill-btn:active,
-        .pill-btn:visited {
-            text-decoration: none !important;
-            outline: none !important;
         }
 
         .book-card {

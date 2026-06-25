@@ -26,8 +26,8 @@ class BookSeeder extends Seeder
                 'published_year' => 2018,
                 'description' => 'A practical introduction to Stoic philosophy for dealing with modern life problems.',
                 'cover_image' => 'https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1548033656i/42861019.jpg',
-                'total_stock' => 5,
-                'available_stock' => 3,
+                'total_stock' => 1,
+                'available_stock' => 0,
             ],
 
             [
@@ -40,20 +40,20 @@ class BookSeeder extends Seeder
                 'description' => 'A Roman emperor’s personal reflections on Stoic philosophy and self-improvement.',
                 'cover_image' => 'https://m.media-amazon.com/images/I/71wSz6VVk6L._SL1500_.jpg',
                 'total_stock' => 4,
-                'available_stock' => 0,
+                'available_stock' => 4,
             ],
 
             [
                 'title' => 'Laskar Pelangi',
                 'author' => 'Andrea Hirata',
                 'category' => 'fiction',
-                'isbn' => '9793062797',
+                'isbn' => '9786022916628',
                 'publisher' => 'Bentang Pustaka',
                 'published_year' => 2005,
                 'description' => 'The story of ten children from Belitung striving for education.',
                 'cover_image' => 'https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1489732961i/1362193.jpg',
                 'total_stock' => 6,
-                'available_stock' => 2,
+                'available_stock' => 5,
             ],
 
             [
@@ -66,7 +66,7 @@ class BookSeeder extends Seeder
                 'description' => 'A historical novel about the indigenous struggle during the Dutch colonial era.',
                 'cover_image' => 'https://cdn.gramedia.com/uploads/product-metas/zmr2-dac-e.jpg',
                 'total_stock' => 5,
-                'available_stock' => 1,
+                'available_stock' => 3,
             ],
 
             [
@@ -79,7 +79,7 @@ class BookSeeder extends Seeder
                 'description' => 'An introduction to basic economic concepts for general readers.',
                 'cover_image' => 'https://cdn.gramedia.com/uploads/product-metas/i-ppi-g-i-.jpg',
                 'total_stock' => 4,
-                'available_stock' => 4,
+                'available_stock' => 3,
             ],
 
             [
@@ -92,7 +92,7 @@ class BookSeeder extends Seeder
                 'description' => 'A comprehensive study of Indonesian history from ancient times to the reform era.',
                 'cover_image' => 'https://www.lib.bwi.go.id/wp-content/uploads/2021/01/335-scaled.jpg',
                 'total_stock' => 3,
-                'available_stock' => 1,
+                'available_stock' => 2,
             ],
 
             [
@@ -105,7 +105,7 @@ class BookSeeder extends Seeder
                 'description' => 'Strategies for building small habits that lead to remarkable results.',
                 'cover_image' => 'https://cdn.gramedia.com/uploads/items/9786020633176_.Atomic_Habit.jpg',
                 'total_stock' => 7,
-                'available_stock' => 6,
+                'available_stock' => 5,
             ],
 
             [
@@ -117,8 +117,8 @@ class BookSeeder extends Seeder
                 'published_year' => 1988,
                 'description' => 'A popular explanation of cosmology, space, and time.',
                 'cover_image' => 'https://cdn.gramedia.com/uploads/items/9789792292121_a-brief-history-of-time_sejarah-singkat-waktu.jpg',
-                'total_stock' => 3,
-                'available_stock' => 3,
+                'total_stock' => 1,
+                'available_stock' => 1,
             ],
 
             [
@@ -131,7 +131,7 @@ class BookSeeder extends Seeder
                 'description' => 'A brief history of humankind from the Stone Age to the modern era.',
                 'cover_image' => 'https://cdn.gramedia.com/uploads/images/1/28180/image_highres/HCO_SAPI2018MTH06.jpeg',
                 'total_stock' => 5,
-                'available_stock' => 2,
+                'available_stock' => 4,
             ],
 
             [
@@ -144,7 +144,7 @@ class BookSeeder extends Seeder
                 'description' => 'Explores the two systems that drive the way humans think and make decisions.',
                 'cover_image' => 'https://cdn.gramedia.com/uploads/items/9786020637181_THINKING_FAST_AND_SLOW_C_1_4-1.jpg',
                 'total_stock' => 4,
-                'available_stock' => 3,
+                'available_stock' => 4,
             ],
 
             [
@@ -157,7 +157,7 @@ class BookSeeder extends Seeder
                 'description' => 'Lessons on financial literacy, investing, and building wealth.',
                 'cover_image' => 'https://elibrary.bsi.ac.id/assets/images/buku/230349.jpg',
                 'total_stock' => 6,
-                'available_stock' => 4,
+                'available_stock' => 6,
             ],
 
             [
@@ -170,7 +170,7 @@ class BookSeeder extends Seeder
                 'description' => 'Timeless lessons about wealth, greed, and happiness.',
                 'cover_image' => 'https://m.media-amazon.com/images/I/71oAJY1LbcL._SY522_.jpg',
                 'total_stock' => 5,
-                'available_stock' => 5,
+                'available_stock' => 4,
             ],
 
             [
@@ -183,7 +183,7 @@ class BookSeeder extends Seeder
                 'description' => 'A philosophical novel about following your dreams and destiny.',
                 'cover_image' => 'https://cdn.gramedia.com/uploads/products/i-x2529hct.jpeg',
                 'total_stock' => 4,
-                'available_stock' => 3,
+                'available_stock' => 4,
             ],
 
             [
@@ -196,7 +196,7 @@ class BookSeeder extends Seeder
                 'description' => 'A dystopian novel about surveillance, control, and freedom.',
                 'cover_image' => 'https://cdn.gramedia.com/uploads/items/1984_cov.jpg',
                 'total_stock' => 4,
-                'available_stock' => 0,
+                'available_stock' => 4,
             ],
 
             [

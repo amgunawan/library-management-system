@@ -19,7 +19,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // Admin role
 Route::middleware(['auth', 'role:admin'])->group(function () {
-    Route::get('/admin', [AdminDashboardController::class, 'index'])
+    Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])
         ->name('admin.dashboard');
 });
 
@@ -33,8 +33,11 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/loan-history', [LoanController::class, 'index'])->name('loan-history');
 
     // Admin role
-    Route::get('/book-management', [AdminBookController::class, 'index'])->name('admin.book-management');
-    Route::get('/loan-transactions', [AdminLoanController::class, 'index'])->name('admin.loan-transactions');
+    Route::get('/admin/book-management', [AdminBookController::class, 'index'])->name('admin.book-management');
+    Route::get('admin/book-management/{book}/edit', [AdminBookController::class, 'editBook'])->name('admin.edit-book-details');
+    Route::put('/admin/book-management/{book}/update', [AdminBookController::class, 'updateBook'])->name('admin.update-book-details');
+    Route::delete('/admin/book-management/{book}/delete', [AdminBookController::class, 'deleteBook'])->name('admin.delete-book');
+    Route::get('/admin/loan-transactions', [AdminLoanController::class, 'index'])->name('admin.loan-transactions');
 });
 
 // Login

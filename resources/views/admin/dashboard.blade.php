@@ -141,7 +141,7 @@
                     </small>
                 </div>
 
-                <a href="{{ route('admin.loan-transactions') }}" class="pill-btn px-3 py-2">
+                <a href="{{ route('admin.loan-transactions') }}" class="btn button-light px-3 py-2">
                     See All
                     <i class="fa-solid fa-arrow-right ms-2"></i>
                 </a>
@@ -243,23 +243,6 @@
         #bookChart {
             position: relative;
             height: 360px !important;
-        }
-
-        .pill-btn {
-            display: inline-block;
-            border: none;
-            background: #e9ecef;
-            color: #374151;
-            font-weight: 600;
-            border-radius: 999px;
-            border: 2px solid #374151;
-            font-size: 0.95rem;
-            transition: background .15s ease, color .15s ease;
-            text-decoration: none;
-        }
-
-        .pill-btn:hover {
-            background: #dde1e6;
         }
 
         .loan-card {

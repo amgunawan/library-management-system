@@ -97,9 +97,13 @@
                         <tr>
                             <td>
                                 <div class="d-flex align-items-center gap-3">
-                                    @if ($loan->book->cover_url)
-                                        <img src="{{ $loan->book->cover_url }}" alt="{{ $loan->book->title }}"
-                                            class="book-cover">
+                                    @if ($loan->book->cover_image)
+                                        @php
+                                            $coverImage = filter_var($loan->book->cover_image, FILTER_VALIDATE_URL)
+                                                ? $loan->book->cover_image
+                                                : asset('books/' . $loan->book->cover_image);
+                                        @endphp
+                                        <img src="{{ $coverImage }}" alt="{{ $loan->book->title }}" class="book-cover">
                                     @else
                                         <div class="cover-placeholder">
                                             <i class="fa-solid fa-book-open"></i>

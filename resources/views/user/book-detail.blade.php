@@ -15,7 +15,7 @@
     </ul>
 
     {{-- Back Button --}}
-    <a href="{{ route('home') }}" class="pill-btn px-3 py-2">
+    <a href="{{ route('home') }}" class="btn button-light px-3 py-2">
         <i class="fa-solid fa-arrow-left me-2"></i>
         Back
     </a>
@@ -23,9 +23,14 @@
     <div class="book-card mt-4 p-2">
         <div class="text-center p-4">
             <div class="book-cover mb-4">
-                @if ($book->cover_url)
-                    <img src="{{ $book->cover_url }}" alt="Book cover {{ $book->title }}" class="cover-image"
-                        loading="lazy">
+                @if ($book->cover_image)
+                    @php
+                        $coverImage = filter_var($book->cover_image, FILTER_VALIDATE_URL)
+                            ? $book->cover_image
+                            : asset('books/' . $book->cover_image);
+                    @endphp
+
+                    <img src="{{ $coverImage }}" alt="Book cover {{ $book->title }}" class="cover-image" loading="lazy">
                 @else
                     <div class="cover-placeholder">
                         <i class="fa-solid fa-book-open"></i>
@@ -85,11 +90,12 @@
 
             <hr>
 
-            <p class="text-uppercase text-secondary fw-semibold mb-2">Book Summary</p>
+            <p class="text-uppercase text-secondary fw-semibold mb-2" style="letter-spacing: 1px;">Book Summary</p>
             <div class="mb-4">
                 {{ !empty($book->description) ? $book->description : 'No Summary.' }}</div>
 
-            <p class="text-uppercase text-secondary fw-semibold mb-2">Detailed Specifications</p>
+            <p class="text-uppercase text-secondary fw-semibold mb-2" style="letter-spacing: 1px;">Detailed Specifications
+            </p>
 
             <div class="row g-3">
                 <div class="col-md-6">
@@ -205,23 +211,6 @@
     @endif
 
     <style>
-        .pill-btn {
-            display: inline-block;
-            border: none;
-            background: #e9ecef;
-            color: #374151;
-            font-weight: 600;
-            border-radius: 999px;
-            border: 2px solid #374151;
-            font-size: 0.95rem;
-            transition: background .15s ease, color .15s ease;
-            text-decoration: none;
-        }
-
-        .pill-btn:hover {
-            background: #dde1e6;
-        }
-
         .book-card {
             background: #fff;
             border-radius: 16px;
