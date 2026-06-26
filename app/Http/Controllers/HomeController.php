@@ -13,7 +13,9 @@ class HomeController extends Controller
     {
         $user = Auth::user();
 
-        $categories = Category::orderBy('name', 'asc')->get();
+        $categories = Category::has('books')
+            ->orderBy('name', 'asc')
+            ->get();
 
         $books = Book::with('category');
 

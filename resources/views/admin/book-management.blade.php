@@ -4,8 +4,7 @@
     {{-- Tabs --}}
     <ul class="nav catalog-tabs mb-4">
         <li class="nav-item">
-            <a class="nav-link" href="{{ route('admin.dashboard') }}"><i
-                    class="fa-regular fa-chart-line me-2"></i>Dashboard</a>
+            <a class="nav-link" href="{{ route('admin.dashboard') }}"><i class="fas fa-chart-line me-2"></i>Dashboard</a>
         </li>
         <li class="nav-item">
             <a class="nav-link active" href="{{ route('admin.book-management') }}"><i
@@ -43,6 +42,17 @@
                 </select>
             </div>
 
+            {{-- Status --}}
+            <div class="col-12 col-lg-2">
+                <select name="status" class="status-input form-select filter-control" onchange="this.form.submit()">
+                    <option value="">All Status</option>
+                    <option value="available" {{ request('status') == 'available' ? 'selected' : '' }}>Available</option>
+                    <option value="limited" {{ request('status') == 'limited' ? 'selected' : '' }}>Limited</option>
+                    <option value="out_of_stock" {{ request('status') == 'out_of_stock' ? 'selected' : '' }}>Out of Stock
+                    </option>
+                </select>
+            </div>
+
             <div class="col-12 col-lg-1">
                 <a href="{{ route('admin.book-management') }}"
                     class="btn button-light filter-control d-flex align-items-center justify-content-center">
@@ -51,14 +61,14 @@
             </div>
 
             {{-- Right Buttons --}}
-            <div class="col-12 col-lg-5">
-                <div class="d-flex justify-content-lg-end gap-3 flex-wrap">
-                    <a href="#" class="btn button-secondary">
+            <div class="col">
+                <div class="d-flex justify-content-lg-end gap-3">
+                    <a href="{{ route('admin.manage-genres') }}" class="btn button-secondary">
                         <i class="fa-solid fa-table-cells-large me-2"></i>
                         Manage Genres
                     </a>
 
-                    <a href="#" class="btn button-primary">
+                    <a href="{{ route('admin.add-book') }}" class="btn button-primary">
                         <i class="fa-solid fa-plus me-2"></i>
                         Add New Book
                     </a>
@@ -72,12 +82,12 @@
             <table class="table loan-table mb-0">
                 <thead>
                     <tr>
-                        <th class="fw-semibold text-secondary" style="width: 15%;">ISBN</th>
-                        <th class="fw-semibold text-secondary" style="width: 30%;">Book Details</th>
-                        <th class="fw-semibold text-secondary" style="width: 15%;">Genre</th>
-                        <th class="fw-semibold text-secondary" style="width: 15%;">Total Stock</th>
-                        <th class="fw-semibold text-secondary" style="width: 15%;">Status</th>
-                        <th class="fw-semibold text-secondary" style="width: 10%;">Actions</th>
+                        <th class="fw-semibold text-secondary">ISBN</th>
+                        <th class="fw-semibold text-secondary" style="width: 30%">Book Details</th>
+                        <th class="fw-semibold text-secondary">Genre</th>
+                        <th class="fw-semibold text-secondary">Total Stock</th>
+                        <th class="fw-semibold text-secondary">Status</th>
+                        <th class="fw-semibold text-secondary">Actions</th>
                     </tr>
                 </thead>
 
@@ -102,7 +112,7 @@
                                         </div>
                                     @endif
 
-                                    <div class="book-info">
+                                    <div class="book-info flex-grow-1">
                                         <h5 class="fw-bold m-0 book-title" style="color: #03346E;">{{ $book->title }}</h5>
                                         <p class="text-secondary m-0">{{ $book->author }}</p>
                                     </div>
@@ -133,13 +143,10 @@
                             </td>
 
                             <td>
-                                <a href="{{ route('admin.edit-book-details', $book->id) }}"
-                                    class="btn btn-sm button-primary">
+                                <a href="{{ route('admin.edit-book-details', $book->id) }}" class="btn btn-sm btn-warning">
                                     <i class="fas fa-edit"></i>
                                 </a>
-                                {{-- <div class="btn btn-sm btn-danger">
-                                    <i class="fas fa-trash"></i>
-                                </div> --}}
+
                                 <form action="{{ route('admin.delete-book', $book->id) }}" method="POST" class="d-inline"
                                     onsubmit="return confirm('Are you sure you want to delete this book?')">
                                     @csrf
@@ -240,7 +247,7 @@
         }
 
         .loan-table {
-            table-layout: fixed;
+            min-width: 950px;
             width: 100%;
         }
 
@@ -282,7 +289,7 @@
         }
 
         .book-info {
-            min-width: 0;
+            min-width: 180px;
         }
 
         .book-title {

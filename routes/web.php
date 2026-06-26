@@ -34,9 +34,15 @@ Route::middleware(['auth'])->group(function () {
 
     // Admin role
     Route::get('/admin/book-management', [AdminBookController::class, 'index'])->name('admin.book-management');
-    Route::get('admin/book-management/{book}/edit', [AdminBookController::class, 'editBook'])->name('admin.edit-book-details');
-    Route::put('/admin/book-management/{book}/update', [AdminBookController::class, 'updateBook'])->name('admin.update-book-details');
-    Route::delete('/admin/book-management/{book}/delete', [AdminBookController::class, 'deleteBook'])->name('admin.delete-book');
+    Route::get('admin/book-management/{book}/edit-book', [AdminBookController::class, 'editBook'])->name('admin.edit-book-details');
+    Route::put('/admin/book-management/{book}/update-book', [AdminBookController::class, 'updateBook'])->name('admin.update-book-details');
+    Route::delete('/admin/book-management/{book}/delete-book', [AdminBookController::class, 'deleteBook'])->name('admin.delete-book');
+    Route::get('admin/book-management/add-book', [AdminBookController::class, 'addBook'])->name('admin.add-book');
+    Route::post('admin/book-management/save-book', [AdminBookController::class, 'saveBook'])->name('admin.save-book');
+    Route::get('admin/book-management/manage-genres', [AdminBookController::class, 'manageCategory'])->name('admin.manage-genres');
+    Route::post('admin/book-management/add-genre', [AdminBookController::class, 'addCategory'])->name('admin.add-genre');
+    Route::put('/admin/book-management/{category}/update-genre', [AdminBookController::class, 'updateCategory'])->name('admin.update-genre');
+    Route::delete('/admin/book-management/{category}/delete-genre', [AdminBookController::class, 'deleteCategory'])->name('admin.delete-genre');
     Route::get('/admin/loan-transactions', [AdminLoanController::class, 'index'])->name('admin.loan-transactions');
 });
 

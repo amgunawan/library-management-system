@@ -52,6 +52,13 @@
         </a>
     </p>
 
+    <style>
+        .form-control:focus {
+            box-shadow: none;
+            border-color: #03346E;
+        }
+    </style>
+
     <script>
         // Input validation: only allow numbers
         document.querySelectorAll('.otp-input').forEach(input => {

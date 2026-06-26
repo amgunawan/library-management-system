@@ -25,4 +25,11 @@
             Next
         </button>
     </form>
+
+    <style>
+        .form-control:focus {
+            box-shadow: none;
+            border-color: #03346E;
+        }
+    </style>
 @endsection

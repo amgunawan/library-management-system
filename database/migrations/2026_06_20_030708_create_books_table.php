@@ -18,7 +18,7 @@ return new class extends Migration
             $table->foreignId('category_id')
                 ->constrained('categories')
                 ->cascadeOnDelete();
-            $table->string('isbn')->nullable()->unique();
+            $table->string('isbn');
             $table->string('publisher')->nullable();
             $table->unsignedSmallInteger('published_year')->nullable();
             $table->text('description')->nullable();

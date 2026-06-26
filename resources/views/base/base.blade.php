@@ -176,6 +176,21 @@
     @include('include.footer')
 
     @stack('scripts')
+
+    @if (session('success') || session('error') || $errors->any())
+        <script>
+            Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: "{{ $errors->any() || session('error') ? 'error' : 'success' }}",
+                title: "{{ $errors->any() ? $errors->first() : session('success') ?? session('error') }}",
+                showConfirmButton: false,
+                showCloseButton: true,
+                timer: 3000,
+                timerProgressBar: true
+            });
+        </script>
+    @endif
 </body>
 
 </html>

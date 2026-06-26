@@ -132,6 +132,7 @@
             </div>
         </form>
     </div>
+
     <style>
         .book-cover {
             position: relative;
@@ -191,14 +192,29 @@
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const coverFile = document.getElementById('coverFile');
-            const coverPreview = document.getElementById('coverPreview');
+            const bookCover = document.querySelector('.book-cover');
 
-            if (!coverFile || !coverPreview) return;
+            if (!coverFile || !bookCover) return;
 
             coverFile.addEventListener('change', function() {
                 const file = this.files[0];
 
                 if (!file) return;
+
+                let coverPreview = document.getElementById('coverPreview');
+
+                if (!coverPreview) {
+                    const placeholder = bookCover.querySelector('.cover-placeholder');
+
+                    if (placeholder) {
+                        placeholder.remove();
+                    }
+
+                    coverPreview = document.createElement('img');
+                    coverPreview.id = 'coverPreview';
+                    coverPreview.className = 'cover-image';
+                    bookCover.appendChild(coverPreview);
+                }
 
                 coverPreview.src = URL.createObjectURL(file);
             });

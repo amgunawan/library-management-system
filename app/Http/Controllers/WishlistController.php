@@ -12,7 +12,9 @@ class WishlistController extends Controller
     {
         $user = Auth::user();
 
-        $categories = Category::orderBy('name', 'asc')->get();
+        $categories = Category::has('books')
+            ->orderBy('name', 'asc')
+            ->get();
 
         $books = $user->favoriteBooks()->with('category');
 

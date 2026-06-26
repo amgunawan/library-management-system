@@ -30,4 +30,11 @@
 
         <button type="submit" class="mt-4 btn button-primary w-100">Save</button>
     </form>
+
+    <style>
+        .form-control:focus {
+            box-shadow: none;
+            border-color: #03346E;
+        }
+    </style>
 @endsection
