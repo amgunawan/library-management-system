@@ -29,7 +29,7 @@ class LoanController extends Controller
 
         $loans = Loan::with('book')
             ->where('user_id', $userId)
-            ->latest()
+            ->latest('id')
             ->paginate(5);
 
         return view('user.loan-history', compact(

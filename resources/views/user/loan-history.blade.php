@@ -74,6 +74,7 @@
             <table class="table loan-table mb-0">
                 <thead>
                     <tr>
+                        <th class="text-secondary fw-semibold">Loan ID</th>
                         <th class="text-secondary fw-semibold">Book Details</th>
                         <th class="text-secondary fw-semibold">Genre</th>
                         <th class="text-secondary fw-semibold">Loan Date</th>
@@ -95,6 +96,7 @@
                         @endphp
 
                         <tr>
+                            <td class="fw-semibold" style="font-family: 'Inconsolata', monospace;">#{{ $loan->id }}</td>
                             <td>
                                 <div class="d-flex align-items-center gap-3">
                                     @if ($loan->book->cover_image)
