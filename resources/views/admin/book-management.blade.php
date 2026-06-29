@@ -219,7 +219,8 @@
         }
 
         .search-input:focus,
-        .category-input:focus {
+        .category-input:focus,
+        .status-input:focus {
             box-shadow: none;
             border-color: #03346E;
         }
@@ -244,11 +245,6 @@
             overflow: hidden;
             border: 1px solid #eef0f2;
             box-shadow: 0 1px 3px rgba(0, 0, 0, .04);
-        }
-
-        .loan-table {
-            min-width: 950px;
-            width: 100%;
         }
 
         .loan-table thead th {
@@ -297,6 +293,13 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: normal;
         }
 
         .pagination-wrapper {

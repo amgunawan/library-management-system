@@ -44,6 +44,7 @@ Route::middleware(['auth'])->group(function () {
     Route::put('/admin/book-management/{category}/update-genre', [AdminBookController::class, 'updateCategory'])->name('admin.update-genre');
     Route::delete('/admin/book-management/{category}/delete-genre', [AdminBookController::class, 'deleteCategory'])->name('admin.delete-genre');
     Route::get('/admin/loan-transactions', [AdminLoanController::class, 'index'])->name('admin.loan-transactions');
+    Route::post('/admin/loan-transactions/{loan}/confirm-return', [AdminLoanController::class, 'confirmReturn'])->name('admin.loan-confirm-return');
 });
 
 // Login

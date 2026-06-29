@@ -325,6 +325,13 @@
             font-weight: 700;
             color: #03346E;
             margin-bottom: 4px;
+
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: normal;
         }
 
         .book-author {
