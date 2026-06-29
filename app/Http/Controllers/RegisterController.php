@@ -73,7 +73,6 @@ class RegisterController extends Controller
             ]);
         }
 
-        // lanjut ke halaman buat password
         return redirect()->route('set-password');
     }
 

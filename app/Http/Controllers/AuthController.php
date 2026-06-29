@@ -35,7 +35,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        // Redirect sesuai role
+        // Redirect
         if ($user->role === 'admin') {
             return redirect()->route('admin.dashboard')
                 ->with('success', 'You have been logged in successfully.');
