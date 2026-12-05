@@ -1,6 +1,12 @@
 @extends('base.base')
 
 @section('content')
+    {{-- Back Button --}}
+    <a href="{{ route('home') }}" class="btn button-light px-3 py-2 mb-4">
+        <i class="fa-solid fa-arrow-left me-2"></i>
+        Back
+    </a>
+
     {{-- Category filter pills --}}
     <div class="category-pills mb-4" id="categoryPills">
         <a href="{{ route('wishlist', [
