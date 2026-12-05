@@ -79,6 +79,7 @@
                         <th class="text-secondary fw-semibold">Genre</th>
                         <th class="text-secondary fw-semibold">Loan Date</th>
                         <th class="text-secondary fw-semibold">Due Date</th>
+                        <th class="text-secondary fw-semibold">Returned Date</th>
                         <th class="text-secondary fw-semibold">Status</th>
                     </tr>
                 </thead>
@@ -124,24 +125,15 @@
                                     class="badge rounded-pill text-secondary border border-secondary 
                                     px-3 py-2">{{ $loan->book->category->name }}
                                 </span>
-                            <td>
-                                {{ \Carbon\Carbon::parse($loan->loan_date)->translatedFormat('l, j F Y') }}
                             </td>
 
+                            <td>{{ \Carbon\Carbon::parse($loan->loan_date)->format('d M Y') }}</td>
+                            <td>{{ \Carbon\Carbon::parse($loan->due_date)->format('d M Y') }}</td>
                             <td>
-                                @if ($isLate)
-                                    <div class="text-danger fw-semibold">
-                                        {{ \Carbon\Carbon::parse($loan->due_date)->translatedFormat('l, j F Y') }}
-                                    </div>
-
-                                    <small class="text-danger">
-                                        <i class="fas fa-exclamation-circle"></i>
-                                        Overdue
-                                    </small>
+                                @if ($loan->returned_date)
+                                    {{ \Carbon\Carbon::parse($loan->returned_date)->format('d M Y') }}
                                 @else
-                                    <div class="text-primary fw-semibold">
-                                        {{ \Carbon\Carbon::parse($loan->due_date)->translatedFormat('l, j F Y') }}
-                                    </div>
+                                    -
                                 @endif
                             </td>
 

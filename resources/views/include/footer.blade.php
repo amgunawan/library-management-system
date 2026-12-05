@@ -13,7 +13,7 @@
 <body>
     <footer>
         <div class="footer-bg text-center text-secondary py-4 px-2">
-            <p class="m-0">© 2026 LibraryHub. All rights reserved.</p>
+            <p class="m-0">© 2027 LibraryHub. All rights reserved.</p>
             <small>Responsively designed for an easy book borrowing experience.</small>
         </div>
     </footer>

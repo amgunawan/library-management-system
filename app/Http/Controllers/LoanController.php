@@ -14,7 +14,7 @@ class LoanController extends Controller
 
         $activeCount = DB::table('loans')
             ->where('user_id', $userId)
-            ->where('status', 'borrowed')
+            ->whereIn('status', ['borrowed', 'late'])
             ->count();
 
         $overdueCount = DB::table('loans')

@@ -15,7 +15,7 @@ class AdminDashboardController extends Controller
             ->sum('total_stock');
 
         $currentlyBorrowed = DB::table('loans')
-            ->where('status', 'borrowed')
+            ->whereIn('status', ['borrowed', 'late'])
             ->count();
 
         $overdue = DB::table('loans')

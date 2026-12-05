@@ -30,7 +30,7 @@
         </div>
 
         <div style="padding:20px; text-align:center; font-size:12px; color:#999; background:#fafafa;">
-            © 2026 LibraryHub. All rights reserved.
+            © 2027 LibraryHub. All rights reserved.
         </div>
     </div>
 </body>

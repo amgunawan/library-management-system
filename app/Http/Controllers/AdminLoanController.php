@@ -20,6 +20,7 @@ class AdminLoanController extends Controller
                 'books.author',
                 'loans.loan_date',
                 'loans.due_date',
+                'loans.returned_date',
                 'loans.status'
             );
 
@@ -50,6 +51,7 @@ class AdminLoanController extends Controller
             ->where('id', $loan->id)
             ->update([
                 'status' => 'returned',
+                'returned_date' => today(),
                 'updated_at' => now(),
             ]);
 

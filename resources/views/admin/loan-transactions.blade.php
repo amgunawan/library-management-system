@@ -59,6 +59,7 @@
                         <th class="text-secondary fw-semibold">Book Details</th>
                         <th class="text-secondary fw-semibold">Loan Date</th>
                         <th class="text-secondary fw-semibold">Due Date</th>
+                        <th class="text-secondary fw-semibold">Returned Date</th>
                         <th class="text-secondary fw-semibold">Status</th>
                         <th class="text-secondary fw-semibold">Action</th>
                     </tr>
@@ -89,6 +90,13 @@
                             </td>
                             <td>{{ \Carbon\Carbon::parse($transaction->loan_date)->format('d M Y') }}</td>
                             <td>{{ \Carbon\Carbon::parse($transaction->due_date)->format('d M Y') }}</td>
+                            <td>
+                                @if ($transaction->returned_date)
+                                    {{ \Carbon\Carbon::parse($transaction->returned_date)->format('d M Y') }}
+                                @else
+                                    -
+                                @endif
+                            </td>
                             <td>
                                 @if ($transaction->status == 'borrowed')
                                     <span
